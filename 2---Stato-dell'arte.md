@@ -1,5 +1,11 @@
 ## Design of Strong Fuzzy Partition
-La logica fuzzy è una logica in grado di rappresentare i concetti appartenenti a delle categorie con un certo grado di appartenenza. Questo permette di modellare i concetti in maniera reale e molto più simile alla realtà che ci circonda. Questo lavoro parte dallo studio delle _Strong Fuzzy Partition_ (SFP), una tecnica che permette di rappresentare delle partizioni di uno spazio vettoriale in maniera non mutuamente esclusiva. Dato uno spazio ![s] e due sue partizioni ![s1] e ![s2], una elemento ![x] può appartenere alla partizione ![s1] con probabilità ![p1] e contemporameamente alla partizione ![s2] con probabilità ![p2]
+La logica fuzzy è una logica in grado di attribuire a ciascuna proposizione un grado di verità compresa fra 0 e 1. Questo porta alla nascita di nuove strutture matematiche basate su questo tipo di logica, come gli insiemi fuzzy. La funzione che determina l'appartrenenza di un elemento ad un insieme fuzzy non è di tipo booleano come nella teoeria dell'insiemistica classica, bensì ha un codominio compreso fra 0 e 1 (esterni inclusi). Questo tipo di strutture permettono una modellazione della realtà più autentica e ugualmente formale rispetto alle strutture dell'insiemistica classica. 
+
+Questo lavoro parte dallo studio delle _Strong Fuzzy Partition_ (SFP), una tecnica che permette di rappresentare delle partizioni di uno spazio vettoriale in maniera non mutuamente esclusiva. Dato uno spazio ![s] e due sue partizioni ![s1] e ![s2], una elemento ![x] può appartenere alla partizione ![s1] con probabilità ![p1] e contemporameamente alla partizione ![s2] con probabilità ![p2].
+
+In letteratura sono presenti più tipi di SFP, e le più utilizzate sono le SFP triangolari e le SFP trapezoidali. La differenza fondamentale fra questi due tipi di SFP sta nel fatto che in una SFP triangolare esiste un solo punto dello spazio che rappresenta in cui le istanze posso avere un grado di appartenenza all'insieme uguale ad 1.
+
+Uno degli utilizzi più frequenti delle SFP è quello di utilizzarle in seguito ad una fase di clustering di dati multidimensionali. I punti di separazione fra i cluster sono proiettati su ogni dimensione dello spazio vettoriale, dando origine a dei tagli, che da questo punto in poi saranno chiamati *cuts*. A partire da un insieme di *cuts* su una dimensione dello spazio è possibile generare una serie di SFP trapezoidali.
 
 [p1]: http://mathurl.com/c2gptpr.png
 [p2]: http://mathurl.com/cj3wc6k.png
