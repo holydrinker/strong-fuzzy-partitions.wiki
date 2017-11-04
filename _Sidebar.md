@@ -1,4 +1,5 @@
-1. [Stato dell'arte](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/2---Stato-dell'arte)
-2. Soluzione proposta
-3. Sperimentazione
-4. Conclusione
+1. [Introduzione](https://github.com/holydrinker/strong-fuzzy-partitions/wiki)
+2. [Stato dell'arte](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/2---Stato-dell'arte)
+3. [Soluzione proposta](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/3---Soluzione-proposta)
+4. [Sperimentazione](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/4---Sperimentazione)
+5. [Conclusione](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/5---Conclusione)
