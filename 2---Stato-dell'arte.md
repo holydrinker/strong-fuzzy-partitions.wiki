@@ -20,6 +20,19 @@ Per ogni SFP devono essere rispettati inoltre i seguenti vincoli:
 La sezione successiva illustra un algoritmo per la generazione di una SFP su una dimensione, a partire da un insieme di tagli, un valore minimo e un valore massimo.
 
 ### Constant Slope
+Il *constant slope* è un algoritmo che consente di generare una SFP trapezoidale a partire da un insieme di tagli, da un valore minimo e da un valore massimo. Tutti gli insiemi fuzzy avranno lo stesso slope (in valore assoluto).
+Dato un insieme di tagli ![cuts], un valore minimo *m* e uno massimo *M* è possibile generare la SFP seguendo il seguente algoritmo:
+* Calcolare la differenza fra i tagli ![diffcut] assumendo che ![t0] e ![tn1]
+* Calcolare la più piccola differenza ![minD]
+* Calcolare lo slope positivo ![slope]
+* Calcolare lo slope negativo ![negslope]
+* Utilizzare gli slope per costruire i fuzzy set 
+
+La costruzione dei fuzzy set avviene secondo le seguenti regole:
+* ![rule1]
+* ![rule2]
+* ![rule3]
+* ![rule4]
 
 [p1]: http://mathurl.com/c2gptpr.png
 [p2]: http://mathurl.com/cj3wc6k.png
@@ -27,10 +40,20 @@ La sezione successiva illustra un algoritmo per la generazione di una SFP su una
 [s]: http://mathurl.com/32b5w4t.png
 [s1]: http://mathurl.com/yc9rljxf.png
 [s2]: http://mathurl.com/743xtp8.png
-
 [sfp]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/TSFP.jpeg
 [sfpmath]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/TSFP-formula.jpeg
 [abcd]: http://mathurl.com/ybmwe6xz.png
+[cuts]: http://mathurl.com/ybzjn2l9.png
+[diffcut]: http://mathurl.com/ybov8a4f.png
+[t0]: http://mathurl.com/ydbk4x6h.png
+[tn1]: http://mathurl.com/y76gwfxr.png
+[minD]: http://mathurl.com/ybselyuu.png
+[slope]: http://mathurl.com/ya4cweal.png
+[negslope]:http://mathurl.com/y96fkr4m.png
+[rule1]: http://mathurl.com/ycwagh4c.png
+[rule2]: http://mathurl.com/y9chxghx.png
+[rule3]: http://mathurl.com/y7m87b4c.png
+[rule4]: http://mathurl.com/ya249zza.png
 
 ## Particle Swarm Optimization
 
