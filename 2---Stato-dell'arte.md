@@ -62,13 +62,20 @@ Il PSO è ispirata al volo degli stormi. Uno stormo svolge in maniera concreta i
 
 Mantenendo la terminologia uilizzata finora per far riferimento alla metafora dello stormo, è possibile spiegare in maniera generale la procedura che muove quest'ultimo verso il campo di mais. Ogni uccello si muove attraverso lo spazio, valutando in ogni momento quanto è distante dalla sua destinazione secondo alcuni parametri. In ogni momento della ricerca, ogni uccello ricorda la miglior posizione di spazio visitata, e lo fa sapere a tutti gli altri elementi dello stormo. In questo modo è possibile sfruttare sia la "memoria autobiografica" di ogni uccello sia la "conoscenza condivisa" all'interno dello stormo, in quanto tutti conoscono la miglior posizione trovata da ciascun membro del sistema. Si assuma che gli elementi dello stormo cambino posizione simultaneamente, e si identifichi ogni movimento collettivo con il nome "epoca". Dopo ogni epoca, ogni elemento aggiorna la propria memoria autobiografica e si controlla qual'è la miglior posizione trovata nell'epoca corrente. Se la miglior posizione trovata in questa epoca è migliore di quella trovata nell'epoca precedente, la conoscenza condivisa viene aggiornata. Nell'epoca successiva, ogni elemento dello stormo attingerà sia alla propria memoria autobiografica sia alla conoscenza condivisa per sapere verso dove indirizzare il volo, e ripeterà il procedimento appena spiegato fino al raggiungere la propria destinazione.
 
-Per la formalizzazione del problema si considera per semplicità una spazio bidimensionale.
+Per una prima formalizzazione del problema si considera per semplicità una spazio bidimensionale.
 Sia ![pbest] il vettore in cui viene memorizzato il miglior valore di ricerca trovato da ciascun elemento del sistema. 
 Siano i vettori ![pbestx] e ![pbesty], della stessa lunghezza di ![pbest], i vettori in cui vengono salvate le posizioni relative agli elementi di ![pbest]. Sia *f* una funzione di costo, che prende in input la posizione dell'agente e ne restituisce un valore numerico che indica la distanza dall'obiettivo. L'obiettivo del sistema è quello di minimizzare la funzione di costo, e il miglior valore della funzione trovato per l'i-esimo agente viene memorizzato in ![pbesti], e le coordinate della posizione in cui è stato trovato tale valore sono salvate in ![pbestxi] e ![pbestyi]. 
 Il sistema tiene conto di una variabile intera ![gbest], che dopo ogni iterazione viene aggiornata alla posizione del vettore ![pbest] in cui è presente il miglior valore in base alla funzione *f*.
 
-Dopo ogni iterazione, ogni agente si trova in una nuova posizione in coordinate ![presentx] e ![presenty], e modifica la propria velocità (negativamente o postivamente) come segue:
+Dopo ogni iterazione, ogni agente si trova in una nuova posizione in coordinate ![presentx] e ![presenty], e modifica la propria velocità su ogni dimensione ![vx] e ![vy] tenendo conto della versione aggiornata di ![pbest] e ![gbest].
 
+Estendendo il problema ad un contesto multidimensionale, il sistema sostituisce i vettori utilizzate finora con delle matrici di dimensioni D x N, dove D è il numero di dimensioni ed N il numero di agenti. A questo punto è possibile enunciare come avviene l'aggiornamento della velocità di spostamento di ogni agente all'interno dello spazio:
+![matrix-formula]
+
+Come in tutti gli algoritmi evolutivi, l'interazione continua finchè un criterio di stop non è raggiunto.
+I criteri di stop che dopo ogni iterazioni vengono valutati sono i seguenti:
+* numero massimo di iterazioni raggiunto (stabilito dall'utente)
+* il valore della funzione f all'epoca corrente differisce dal valore di f all'epoca precedente sotto una certa soglia
 
 [pbest]: http://mathurl.com/yc9w4ksu.png
 [pbestx]: http://mathurl.com/ybvzfo4x.png
@@ -79,3 +86,6 @@ Dopo ogni iterazione, ogni agente si trova in una nuova posizione in coordinate 
 [gbest]: http://mathurl.com/yatmyfxq.png
 [presentx]: http://mathurl.com/yaez8agr.png
 [presenty]: http://mathurl.com/y7bcklfh.png
+[vx]: http://mathurl.com/y8ejwnlz.png
+[vy]: http://mathurl.com/ya4spty6.png
+[matrix-formula]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/pso_update.jpeg
