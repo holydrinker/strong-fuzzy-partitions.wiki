@@ -3,7 +3,11 @@
 ## Design of Strong Fuzzy Partition
 La logica fuzzy è una logica in grado di attribuire a ciascuna proposizione un grado di verità compresa fra 0 e 1. Questo porta alla nascita di nuove strutture matematiche basate su questo tipo di logica, come gli insiemi fuzzy. La funzione che determina l'appartrenenza di un elemento ad un insieme fuzzy non è di tipo booleano come nella teoeria dell'insiemistica classica, bensì ha un codominio compreso fra 0 e 1 (esterni inclusi). Questo tipo di strutture permettono una modellazione della realtà più autentica e ugualmente formale rispetto alle strutture dell'insiemistica classica. 
 
-Questo lavoro parte dallo studio delle _Strong Fuzzy Partition_ (SFP), una tecnica che permette di rappresentare delle partizioni di uno spazio vettoriale come degli insiemi fuzzy, privandoli della proprietà della mutua esclusione. Dato uno spazio ![s] e due sue partizioni ![s1] e ![s2], un elemento ![x] può appartenere all'insieme fuzzy corrispondente alla partizione ![s1] con probabilità ![p1] e al'insieme fuzzy corrispondente alla partizione ![s2] con probabilità ![p2].
+Questo lavoro parte dallo studio delle _Strong Fuzzy Partition_ (SFP), una tecnica che permette di rappresentare delle partizioni di uno spazio vettoriale come degli insiemi fuzzy, privandoli della proprietà della mutua esclusione.
+> Piuttosto impreciso. (i) Le SFP non sono una tecnica; (ii) non ci interessa la struttura di spazio vettoriale; (iii) non c'è bisogno di privare gli insiemi fuzzy della mutua esclusione
+
+ Dato uno spazio ![s] e due sue partizioni ![s1] e ![s2], un elemento ![x] può appartenere all'insieme fuzzy corrispondente alla partizione ![s1] con probabilità ![p1] e al'insieme fuzzy corrispondente alla partizione ![s2] con probabilità ![p2].
+> Impreciso. Gli insiemi fuzzy *non* modellizzano la probabilità.
 
 In letteratura sono presenti più tipi di SFP, e le più utilizzate sono le SFP triangolari e le SFP trapezoidali. La differenza fondamentale fra questi due tipi di SFP sta nel fatto che in una SFP triangolare esiste un solo punto dello spazio che rappresenta in cui le istanze posso avere un grado di appartenenza all'insieme uguale ad 1. In questo studio ci si concentra sullo studio delle SFP trapezoidali. 
 
@@ -56,6 +60,8 @@ La costruzione dei fuzzy set avviene secondo le seguenti regole:
 [rule2]: http://mathurl.com/y9chxghx.png
 [rule3]: http://mathurl.com/y7m87b4c.png
 [rule4]: http://mathurl.com/ya249zza.png
+
+> Occorre sottolineare (direi nell'introduzione) che la generazione di una SFP trapezoidale non è unica dati i vincoli (cut e limiti), quindi si può pensare a un problema di ottimizzazione della SFP rispetto a un obiettivo. Questo giustifica l'adozione del PSO.
 
 ## Particle Swarm Optimization
 La *Particle Swarm Optimization (PSO)* è una metodo di ottimizzazione per funzioni continue e non lineari che rientra nell'ambito della *Swarm Intelligence (SI)*. La SI è una branca dell'intelligenza artificiale che prende in considerazione lo studio di sistemi organizzati, in cui le azioni intraprese dai singoli componenti dipendono dai comportamenti di tutti gli altri elementi del sistema, dando vita al concetto di intelligenza collettiva. Questi concetti hanno le radici nelle metodologie su cui si basano gli algoritmi genetici e il calcolo evolutivo, in cui l'obiettivo è quello di partire da una insieme di dati (popolazione) e di simularne l'evoluzione nel corso di alcune epoche, con l'obiettivo di migliorare gli elementi della popolazione secondo certe misure prestabilite. Un algoritmo di ottimizzazione fa esattamente la stessa cosa, muovendosi all'interno di uno spazio di ricerca e finchè non si è raggiunta una istanza che rappresenta un minimo globale per una certa funzione di riferimento (funzione di costo).
