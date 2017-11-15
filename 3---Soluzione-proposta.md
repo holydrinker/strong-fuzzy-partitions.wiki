@@ -76,16 +76,46 @@ La formula dello slope è stata quindi modificata per gestire il problema di ave
 
 ![limit-slope]
 
-Questo ha portato ad un nuovo problema da gestire, ovvero quello dei valori infiniti. Per evitare che lo slope assuma valore infinito quando la *x* tende a *0* si è deciso di calcolare il limite l'arcotangente della funzione di slope.
+Questo ha portato ad un nuovo problema da gestire, ovvero quello dei valori infiniti. Per evitare che lo slope assuma valore infinito quando la *x* tende a *0* si è deciso di calcolare l'arcotangente del limite della funzione di slope.
 La funzione di calcolo definitiva dello slope è la seguente
 
 ![fixed-slope]
 
+### Ottimizzazione
+La fase ottimizzazione è delegato al modulo `particle_swarm_optimization.py` che espone la sola funzione `run`.
+Tale funzione prende in input un insieme di partizioni (una per ogni dimensione) e la funzione obiettivo da minimizzare. L'obiettivo locale è quello di generare una rappresentazione compatta dei dati (come spiegato in precedenza) e di delineare lo spazio di ricerca, per poter innescare il meccanismo di ottimizzazione tramite l'utilizzo del package Pyswarm.
 
-# Pyswarm
-Per la fase di ottimizzazione è stato utilizzato l'algoritmo della Particle Swarm Optimization, descritto nel dettaglio nel capitolo precedente. Per utilizzare l'algoritmo all'interno del sistema sviluppato è stato integrato nel sistema il package [Pyswarm](https://github.com/tisimst/pyswarm), una delle implementazioni di maggior successo dell'algoritmo in questione.
+#### Pyswarm
+Per la procedura vera e propria di ottimizzazione è stato utilizzato l'algoritmo della Particle Swarm Optimization, descritto nel dettaglio nel capitolo precedente. Per integrare l'algoritmo nel sistema sviluppato in questo studio, è stato utilizzato il package [Pyswarm](https://github.com/tisimst/pyswarm), una delle implementazioni di maggior successo dell'algoritmo in questione.
 
-Il package espone una sola funzione, che ha bisogno di tre soli parametri per la configurazione minimale tale da poter effettuare l'ottimizzazione. Molti parametri opzionali sono disponibili.
+Il package espone una sola funzione, che ha bisogno di tre parametri obbligatori per poter procedere all'ottimizzazione. Molti parametri opzionali sono disponibili,ma l'unico utile ai fini di questo studio è stato il parametro `maxiter`, che determina il numero massimo di epoche entro cui deve avvenire l'ottimizzazione.
+
+Uno dei tre parametri obbligatori è rappresentato dalla funzione da minimizzare. Gli altri due parametri sono i parametri che delimitano lo spazio di ricerca dell'algoritmo, e sono denominati *lower_bounds*(LB) e *upper_bounds*(UB). Se la funzione oggetto accetta in input dati *k-*dimensionali, anche i vettori LB e UB dovranno avere *k* dimensioni. L'algoritmo si occuperà si generare in maniera pseudo casuale un nuovo vettore *k-* dimensionale, tale che ogni *i-*esimo elemento del vettore dovrà essere compreso fra l'*i-*esimo estremo inferiore e l'*i-*esimo estremo superiore. Ogni nuovo vettore generato viene dato in input alla funzione da minimizzare, che verifica se il nuovo vettore è il miglior vettore trovato fino a quel momento. Al termine della iterazione (in base ai criteri di stop illustrati nel capitolo 2) il miglior vettore viene restituito alle funzioni chiamanti, fino a rientrare nel flusso generale.
+
+Esempio di utilizzo di pyswarm:
+```
+from pyswarm import pso
+def f(x):
+    return sum(x)
+lb = [1, 4]
+ub = [3, 10]
+
+best_vector, best_fun_result = pso(f, lb, ub)
+```
+
+#### Calcolo dello spazio di ricerca
+In questo studio, dato un problema specifico, è stato utilizzato l'insieme delle partizioni con slope costante generate nella prima fase descritta in questo capitolo come base per calcolare lo spazio di ricerca.
+
+Data una rappresentazione compatta di una partizione, i tagli, il minimo e il massimo di una dimensione, è possibile calcolare il range entro cui elemento della partizione compatta (quindi ogni vertice *a*) può variare.
+È necessario tenere a mente che:
+* ogni vertice *b* può essere calcolato in funzione di *a* e del taglio *cut* con la formula ![fb]
+* ogni vertice *a* si trova alla sinistra del taglio corrispondente, e ogni vertici *b* si trova alla destra del taglio con cui è stato calcolato.
+* è vero che ogni vertice *b* si trova alla destra del taglio in base al quale è stato calcolato, ma deve essere vero anche che *b* deve trovare alla sinistra del taglio succesivo. In altre parole, fra ogni vertice *a* ed ogni vertice *b* non posso essere presenti due tagli. Questo è garantito nella fase di costruizione di una partizione a constant slope, e deve continuare ad essere garantito in questa fase.
+
+Si suppongo da star calcolando l'*i-*esimo range di variabilità per l'*i-*esimo vertice *a*. Si supponga che l'*(i-1)-*esimo range di variabilità sia già stato fissato da *k0* a *k1*, e include il taglio *c1*. L'*i-*esimo range avrà come estremo inferiore *k1*, e l'estremo superiore *k2* sarà costituito dal taglio *ci*.
+
+DA TERMINARE
+
 
 [seq-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/seq-diagram.jpg
 [seq-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/comp-diagram.jpg
@@ -97,4 +127,4 @@ Il package espone una sola funzione, che ha bisogno di tre soli parametri per la
 [fb]: http://mathurl.com/ycm3y8m3.png
 [slope]: http://mathurl.com/yd3ejuxo.png
 [limit-slope]: http://mathurl.com/yak3gcmk.png
-[fixed-slope]: http://mathurl.com/yclhyrru.png
+[fixed-slope]: http://mathurl.com/y7qdzaxt.png
