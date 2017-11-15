@@ -104,17 +104,19 @@ best_vector, best_fun_result = pso(f, lb, ub)
 ```
 
 #### Calcolo dello spazio di ricerca
-In questo studio, dato un problema specifico, è stato utilizzato l'insieme delle partizioni con slope costante generate nella prima fase descritta in questo capitolo come base per calcolare lo spazio di ricerca.
+In questo studio, dato un problema specifico, è stato utilizzato l'insieme delle partizioni con slope costante generate nella prima fase descritta in questo capitolo come base per calcolare lo spazio di ricerca, dominio del problema di ottimizzazione.
 
-Data una rappresentazione compatta di una partizione, i tagli, il minimo e il massimo di una dimensione, è possibile calcolare il range entro cui elemento della partizione compatta (quindi ogni vertice *a*) può variare.
+Data una rappresentazione compatta di una partizione, i tagli, il minimo e il massimo di una dimensione, è possibile calcolare il range entro cui ogni elemento della partizione compatta (quindi ogni vertice *a*) può variare.
 È necessario tenere a mente che:
 * ogni vertice *b* può essere calcolato in funzione di *a* e del taglio *cut* con la formula ![fb]
-* ogni vertice *a* si trova alla sinistra del taglio corrispondente, e ogni vertici *b* si trova alla destra del taglio con cui è stato calcolato.
-* è vero che ogni vertice *b* si trova alla destra del taglio in base al quale è stato calcolato, ma deve essere vero anche che *b* deve trovare alla sinistra del taglio succesivo. In altre parole, fra ogni vertice *a* ed ogni vertice *b* non posso essere presenti due tagli. Questo è garantito nella fase di costruizione di una partizione a constant slope, e deve continuare ad essere garantito in questa fase.
+* ogni vertice *a* si trova alla sinistra del taglio corrispondente, e ogni vertice *b* si trova alla destra del taglio di cui è funzione.
+* è vero che ogni vertice *b* si trova alla destra del taglio in base al quale è stato calcolato, ma deve essere vero anche che *b* deve trovare alla sinistra del taglio succesivo. In altre parole, fra ogni vertice *a* ed ogni vertice *b* non può essere presente più di un taglio. Questo è garantito nella fase di costruizione di una partizione a constant slope, e deve continuare ad essere garantito in questa fase.
 
-Si suppongo da star calcolando l'*i-*esimo range di variabilità per l'*i-*esimo vertice *a*. Si supponga che l'*(i-1)-*esimo range di variabilità sia già stato fissato da *k0* a *k1*, e include il taglio *c1*. L'*i-*esimo range avrà come estremo inferiore *k1*, e l'estremo superiore *k2* sarà costituito dal taglio *ci*.
+È facile calcolare l'estremo superiore per ogni vertice *a*: l'unico vincolo che ci interessa soddisfare è che non superi il taglio alla sua destra. Il problema che ci si è trovati a gestire è il seguente. Dato un certo intervallo  apparentemente corretto per un vertice *a*, è possibile che quando ci si trovi a calcolare *b* in funzione di *a* e del taglio *c*, la *b* si trovi non solo alla destra del taglio di cui è funzione *c*, ma anche del taglio successivo a *c* (questo può accadere ad esempio in caso di due tagli molto vicini).
+In altre parole, l'estremo inferiore del vertice *a* più vicino al taglio *c* va calcolato in modo tale che il valore f(a,c) non superi il taglio successivo a c.
 
-DA TERMINARE
+Segue lo pseudo codice dell'algoritmo della soluzione descritta:
+SCRIVERE ALGORITMO IN LATEX E INSERIRLO COME IMMAGINE
 
 
 [seq-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/seq-diagram.jpg
