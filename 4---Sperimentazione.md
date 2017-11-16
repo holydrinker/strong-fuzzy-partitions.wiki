@@ -19,9 +19,73 @@ La strong fuzzy partition a constant slope costituisce il punto di partenza dell
 [[2, 2, 2.75, 3.25, 7.75, 8.25, 14.75, 15.25, 22.75, 23.25, 25, 25], [3, 3, 3.75, 4.25, 6.75, 7.25, 9.75, 10.25, 15, 15]]
 ```
 Graficamente, la partizione si mostra esattamente come ci si aspettava. I lati obliqui di tutti i trapezi hanno di fatto la stessa inclinazione, per entrambe le dimensioni:
+
 ![constant-slope]
 
+#### Dal constant slope allo spazio di ricerca
+A partire dalle partizioni appena calcolate, e possibile seguire la procedura descritta nel capitolo della progettazione per calcolare lo spazio di ricerca, necessario per procedere alla fase di ottimizzazione.
+In primo luogo, è necessario rappresentare le partizioni in maniera compatta:
+```
+[2.75, 7.75, 14.75, 22.75, 3.75, 6.75, 9.75]
+```
+Conoscendo gli estremi di ogni dimensione ed i tagli associati, e possibile calcolare lo spazio di ricerca a partire dalla rappresentazione compatta delle partizioni ottenute con il constant slope con l'algoritmo *COMPUTE_BOUNDS*.
+I range di variabilità associati ad ogni partizione sono i seguenti, e rispettano i requisiti descritti nel capitolo precedente:
+```
+lb: [2, 4, 12, 21.00000000000047, 3, 5, 9]
+ub: [3, 8, 15, 23, 4, 7, 10]
+```
 
-INSERIRE I RISULTATI DEI RUN
+Nel capitolo precedente era stato introdotto un parametro opzionale messo a disposizione da pyswarm per customizzare il processo di ottimizzazione. Il parametro in questione riguarda il numero massimo di iterazioni che l'algoritmo deve effettuare per cercare la miglior soluzione possibile all'interno dello spazio di ricerca. Il parametro è impostato di default al valore 100. Tuttavia, con tale configurazione il calcolatore su cui sono state effettuate le sperimentazioni non è riuscito a terminare le computazioni, provocando addirittura lo shut-down della macchina, dovuto all'eccesso di memoria utilizzata. È così spiegato il motivo per il quale si è deciso di utilizzare questo parametro.
+
+La configurazione adottata prevede di settare questo parametro al valore 10:
+```
+max_iter = 10
+```
+A questo punto, l'ultimo elemento che manca per innescare il meccanismo di ottimizzazione è la funzione da minimizzare. Come spiegato nel capitolo 3, le funzioni previste per questo studio sono due, e le sperimentazioni sono state effettuate coinvolgendole chiaramente entrambe.
+
+#### Risultati
+La cosa più interessante dei risultati ottenuti è che questi si comportano in maniera consona alle aspettative nonostante il basso numero di iterazioni, obbligato da problemi computazionali e 10 volte più basso del numero di iterazioni previste dalla configurazione di default di pyswarm.
+
+Seguono i risultati ottenuti selezionando come funzione obiettivo la minimizzazione della deviazione standard degli slope:
+```
+Stopping search: maximum iterations reached --> 10
+Best fitnessfunc's output found: 0.00453474582971
+Best fiting data: [  2.32218624   7.30287079   14.33270244   22.26897241   3.55186005   6.5514936    9.55144312]
+optimal series: [[2, 2, 2.3221862439457874, 3.6778137560542126, 7.3028707866118259, 8.6971292133881732, 14.332702444795702, 15.667297555204298, 22.268972412044008, 23.731027587955992, 25, 25], [3, 3, 3.5518600492454082, 4.4481399507545918, 6.551493604405378, 7.448506395594622, 9.551443118272628, 10.448556881727372, 15, 15]]
+```
+Il plot della serie ottimale ottenuta:
+
+![minstd-10]
+
+Se i risultati attesi prevedevano che le partizioni candidate più favorite dall'algoritmo sarebbero state quelle con slope costante, i risultati ottenuti appaiono in linea con le aspettative, sia quantitavamente (la *best fitnessfunc's output found* è molto vicina allo zero), sia qualitativamente (osservando il grafico).
+
+Seguono ora i risultati ottenuti utilizzando la seconda funzione obiettivo, con lo scopo di minimizzare la somma degli slope:
+```
+Stopping search: maximum iterations reached --> 10
+Best fitnessfunc's output found: -5.49778714378
+Best fiting data: [  3.   8.  15.  23.   4.   7.  10.]
+optimal series: [[2, 2, 3.0, 3.0, 8.0, 8.0, 15.0, 15.0, 23.0, 23.0, 25, 25], [3, 3, 4.0, 4.0, 7.0, 7.0, 10.0, 10.0, 15, 15]]
+Done in 2.72133368254 minutes
+```
+Il plot della serie ottimale ottenuta:
+
+![minsum-10]
+
+Il risultato di questo esperimento risulta interessante, perchè la serie trovata è la miglior serie che si possa trovare per quello che è il compito della funzione obiettivo. Minimizzare la somma di tutti gli slope significa avere come serie ottima una serie di rettangoli, piuttosto che di trapezi. Nelle 10 iterazioni a disposizione, la serie trovata è esattamente una serie di trapezi.
+
+Purtroppo non è possibile controllare la funzione di minimizzazione importata da pyswarm per evitare la formazione di una serie di rettangoli piuttosto che di trapezi. Quello che si può fare, però, è penalizzare tutte le serie calcolate dalla funzione di minimizzazione che abbiano al loro interno almeno un rettangolo. Questo artificio è stato implementata all'interno della funzione di minimizzazione della somma, e i risultati si sono presentati comunque buoni, ottenendo una serie di trapezi molto simile ad una serie di rettangolo, palesando la corretta riuscita del processo di minimizzazione:
+```
+Stopping search: maximum iterations reached --> 10
+Best fitnessfunc's output found: -5.43751850809
+Best fiting data: [  2.78725161   7.98115303  14.99713983  22.98072029   3.98223004   7.   9.96964814]
+optimal series: [[2, 2, 2.7872516073058318, 3.2127483926941682, 7.981153027407891, 8.0188469725921081, 14.997139831175222, 15.002860168824778, 22.980720292074473, 23.019279707925527, 25, 25], [3, 3, 3.9822300405271136, 4.0177699594728864, 7.0, 7.0, 9.969648144667234, 10.030351855332766, 15, 15]]
+Done in 4.95612236659 minutes
+```
+Il grafico:
+
+[minsum-fixed-10]
 
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
+[minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
+[minsum-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum_iter_10.png
+[minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum-fixed_iter_10.png
