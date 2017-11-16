@@ -1,20 +1,21 @@
 # Progettazione
-Nella seguente sezione vengono descritte le scelte progettuali fatte per implementare la soluzione proposta al problema. Il sistema è realizzato in python, e lo scopo di questa fase consiste nel raggiungere la soluzione modularizzando e separando gli interessi il più possibile, con la finalità ultima di risolvere il problema scrivendo del codice leggibile, robusto, estendibile e manuntenibile.
+Nella seguente sezione vengono descritte le scelte progettuali adottate per la risoluzione del problema. Il sistema è realizzato in python, e durante questa fase si cerca di progettare una soluzione che sia modulare, manutenibile ed estendibile oltre che corretta.
 
 Il problema generale è stato scomposto in problemi più piccoli. I sotto problemi individuati sono i seguenti:
 * calcolo di una strong fuzzy partition con slope costante
-* scelta di un insieme di funzioni obiettivo per la fase di minimizzazione
+* definire un insieme di funzioni obiettivo per la fase di minimizzazione
 * fase di ottimizzazione
-* fase di visualizzazione
 
-Ogni sotto problema individuato e stato risolto tramite l'implementazione di un modulo apposito. L'esecuzione del flow principale è centralizzata in un modulo *main*, che ha il compito di utilizzare i moduli per risolvere ogni sotto problema e di comporre la soluzione di volta in volta, con l'obiettivo finale di comporre una pipeline corretta e coerente con gli obiettivi dello studio. 
-Un insieme di operazioni utili e condivise fra più moduli è stato incapsulato in un modulo di *utility*, per essere facilmente utilizzabile da ogni modulo.
+La risoluzione di ogni sotto problema prevede la progettazione di un modulo apposito, al quale viene delegato il compito di risolverlo. L'esecuzione principale è centralizzata in un modulo *main*, che ha il compito di utilizzare i moduli per risolvere ogni sotto problema e di comporre una pipeline coerente con gli obiettivi di questo studio. 
+Per le operazioni condivise da più moduli è stato previsto un modulo di *utility*, per essere facilmente utilizzabile da ogni modulo.
 
-Prima di entarre nel dettaglio di ogni fase viene mostrato un diagramma che descrive in maniera astratta la struttura del progetto:
+Prima di entarre nel dettaglio di ogni fase viene mostrato un diagramma che descrive in maniera astratta la struttura del progetto, e un diagramma di sequenza che descrive l'interazione fra i moduli progettati.
+Nel resto di questo capitolo si entrarà nel merito di ogni componente progettata.
+![comp-diagram]
 ![seq-diagram]
 
 ### Generazione di una SFP a constant slope
-Il primo modulo `strong_fuzzy_partition.py` non è altro che l'implementazione del processo di generazione di una strong fuzzy partition a slope costante accuratamente descritta nel capitolo 2. Il modulo principale si incarica di chiamare l'unica funzione `costant_slope` esposta dal modulo, passandogli come parametri una lista di tagli per ogni dimensione dello spazio da discretizzare, e una lista di coppie di valore, che rappresentano il minimo e il massimo valore per ogni dimensione dello spazio.
+Il primo modulo `strong_fuzzy_partition.py` non è altro che l'implementazione del processo di generazione di una strong fuzzy partition a slope costante accuratamente descritta nel capitolo 2. Il modulo principale si incarica di chiamare l'unica funzione `costant_slope` esposta dal modulo, passandogli come parametri una lista di tagli per ogni dimensione dello spazio da partizionare, e una lista di coppie di valore, che rappresentano il minimo e il massimo valore per ogni dimensione dello spazio.
 
 Come già spiegato in precedenza, una strong fuzzy partition a slope costante generata da *n* tagli è una serie di trapezi così formata:
 ![series]
@@ -38,7 +39,7 @@ Segue l'output dell'esempio mostrato:
 [[2, 2, 2.75, 3.25, 7.75, 8.25, 14.75, 15.25, 22.75, 23.25, 25, 25], [3, 3, 3.75, 4.25, 6.75, 7.25, 9.75, 10.25, 15, 15]]
 ```
 
-Esiste una rappresentazione alternativa per le serie di trapezi. Conoscendo i tagli su una dimensione, e conoscendo soltanto i vertici *a* di ogni trapezio, è possibile ricostruire l'intera serie, in quanto risulta che ![fb] e *c* e *d* sono ricavabili dalla *a* e dalla *b* del trapezio successivo.
+È possibile utilizzare una rappresentazione alternativa per descrivere una serie di trapezi. Conoscendo i tagli su una dimensione, e conoscendo soltanto i vertici *a* di ogni trapezio, è possibile ricostruire l'intera serie, in quanto risulta che ![fb] e *c* e *d* sono ricavabili dalla *a* e dalla *b* del trapezio successivo.
 Una rappresentazione compatta dell'output in esempio è la seguente:
 ```
 [[2, 2.75, 7.75, 14.75, 22.75, 25], [3, 3.75, 6.75, 9.75, 15]]
@@ -53,24 +54,24 @@ Infine, essere a conoscenza anche del numero di tagli su ogni dimensione rende p
 ```
 Conoscere in ogni momento dell'esecuzione tutti questi parametri rende possibile in ogni momento ricostruire le partizioni per ogni dimensione.
 
-È preferibile utilizzare questa rappresentazione più compatta nei problemi di minimizzazione per ridurre al minimo la quantità di informazione ridondante.
+È preferibile utilizzare questo tipo di rappresentazione compatta nei problemi di ottimizzazione per ridurre al minimo la quantità di informazione ridondante.
 Tutte le funzioni che permettono di ricostruire una serie a partire da questi parametri sono implementate nel modulo di *utility*
 
 ### Definizione della funzioni obiettivo
 Una funzione obiettivo è la funzione oggetto del processo di ottimizzazione. L'obiettivo dell'ottimizzazione è quello di trovare un *x* nello spazio di ricerca in grado di rendere il valore di *f(x)* più basso possibile, dove per spazio di ricerca di intende un sottoinsieme del dominio della funzione.
 
-In questo studio sono state definite e utilizzate nelle sperimentazioni due funzioni obiettivo, racchiuse nel modulo `objective_function.py`:
-* `minimize_slope_std` a partire da una rappresentazione compatta di una partizione ricostruire la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene calcolata la deviazione standard. La funzione restituisce la media delle deviazioni standard degli slope per ogni dimensione. Cercare di minimizzare questa funzione significa cercare all'interno di uno spazio di ricerca una partizione con slope costante.
+In questo studio sono state definite e utilizzate per le sperimentazioni due funzioni obiettivo, racchiuse nel modulo `objective_function.py`:
+* `minimize_slope_std` a partire da una rappresentazione compatta di un insieme di partizioni ricostruisce la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene calcolata la deviazione standard. La funzione restituisce la media delle deviazioni standard degli slope per ogni dimensione. Cercare di minimizzare questa funzione significa favorire le partizioni a slope costanti fra quelle calcolabili all'interno dello spazio di ricerca.
 
-* `minimize_slope_sum` a partire da una rappresentazione compatta di una partizione ricostruire la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene fatta la somma. La funzione restituisce la media delle somme degli slope per ogni dimensione, con segno meno davanti. 
+* `minimize_slope_sum` a partire da una rappresentazione compatta di un insieme di partizioni, ricostruisce la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene fatta la somma. La funzione restituisce la media delle somme degli slope per ogni dimensione, con segno meno davanti. 
 
-Particolare attenzione merita il calcolo dello slope di un segmento.
+Il calcolo dello slope di un segmento è un argomento che merita particolare attenzione.
 Lo slope è l'inclinazione di un segmento che collega due punti nello spazio con coordinate *(x1, y1)* e *(x2, y2)*.
 La formula per il calcolo dello slope è la seguente:
 
 ![slope]
 
-Come verrà spiegato nella sezione riguardante la PSO, l'algoritmo si muove all'interno dello spazio di ricerca in maniera autonoma e non controllabile. Gli input per la funzione di minimizzazione sono generati in maniera pseudo-casuale, tentando tutte le combinazione possibili fra i valori. Lo slope viene calcolato su questi valori, e questo porta sicuramente ad avere almeno un caso in cui *x2 = x1*, causando un errore nella esecuzione a causa di una divisione per zero.
+Come è stato spiegato nel capitolo precedente, l'algoritmo PSO si muove all'interno dello spazio di ricerca in maniera autonoma e non controllabile. Gli input per la funzione di minimizzazione sono generati in maniera pseudo-casuale, tentando tutte le combinazione possibili fra i valori. Lo slope viene calcolato su questi valori, e questo porta sicuramente ad avere almeno un caso in cui *x2 = x1*, causando un errore nella esecuzione a causa di una divisione per zero.
 
 La formula dello slope è stata quindi modificata per gestire il problema di avere zero al denominatore calcolando il seguente limite:
 
@@ -82,7 +83,7 @@ La funzione di calcolo definitiva dello slope è la seguente
 ![fixed-slope]
 
 ### Ottimizzazione
-La fase ottimizzazione è delegato al modulo `particle_swarm_optimization.py` che espone la sola funzione `run`.
+La fase di ottimizzazione è delegata al modulo `particle_swarm_optimization.py` che espone la sola funzione `run`.
 Tale funzione prende in input un insieme di partizioni (una per ogni dimensione) e la funzione obiettivo da minimizzare. L'obiettivo locale è quello di generare una rappresentazione compatta dei dati (come spiegato in precedenza) e di delineare lo spazio di ricerca, per poter innescare il meccanismo di ottimizzazione tramite l'utilizzo del package Pyswarm.
 
 #### Pyswarm
@@ -90,12 +91,13 @@ Per la procedura vera e propria di ottimizzazione è stato utilizzato l'algoritm
 
 Il package espone una sola funzione, che ha bisogno di tre parametri obbligatori per poter procedere all'ottimizzazione. Molti parametri opzionali sono disponibili,ma l'unico utile ai fini di questo studio è stato il parametro `maxiter`, che determina il numero massimo di epoche entro cui deve avvenire l'ottimizzazione.
 
-Uno dei tre parametri obbligatori è rappresentato dalla funzione da minimizzare. Gli altri due parametri sono i parametri che delimitano lo spazio di ricerca dell'algoritmo, e sono denominati *lower_bounds*(LB) e *upper_bounds*(UB). Se la funzione oggetto accetta in input dati *k-*dimensionali, anche i vettori LB e UB dovranno avere *k* dimensioni. L'algoritmo si occuperà si generare in maniera pseudo casuale un nuovo vettore *k-* dimensionale, tale che ogni *i-*esimo elemento del vettore dovrà essere compreso fra l'*i-*esimo estremo inferiore e l'*i-*esimo estremo superiore. Ogni nuovo vettore generato viene dato in input alla funzione da minimizzare, che verifica se il nuovo vettore è il miglior vettore trovato fino a quel momento. Al termine della iterazione (in base ai criteri di stop illustrati nel capitolo 2) il miglior vettore viene restituito alle funzioni chiamanti, fino a rientrare nel flusso generale.
+Uno dei tre parametri obbligatori è rappresentato dalla funzione da minimizzare. Gli altri due parametri sono i parametri che delimitano lo spazio di ricerca dell'algoritmo, e sono denominati *lower_bounds* (LB) e *upper_bounds* (UB). Se la funzione oggetto accetta in input dati *k-*dimensionali, anche i vettori LB e UB dovranno avere *k* dimensioni. L'algoritmo si occuperà si generare in maniera pseudo casuale un nuovo vettore *k*- dimensionale, tale che ogni *i*-esimo elemento del vettore dovrà essere compreso fra l'*i*-esimo estremo inferiore e l'*i*-esimo estremo superiore. Ogni nuovo vettore generato viene dato in input alla funzione da minimizzare, che verifica se il nuovo vettore è il miglior vettore trovato fino a quel momento. Al termine della iterazione (in base ai criteri di stop illustrati nel capitolo 2) il miglior vettore viene restituito alle funzioni chiamanti, fino a rientrare nel flusso generale.
 
 Esempio di utilizzo di pyswarm:
 ```
 from pyswarm import pso
 def f(x):
+    assert len(x) == 2
     return sum(x)
 lb = [1, 4]
 ub = [3, 10]
@@ -116,11 +118,13 @@ Data una rappresentazione compatta di una partizione, i tagli, il minimo e il ma
 In altre parole, l'estremo inferiore del vertice *a* più vicino al taglio *c* va calcolato in modo tale che il valore f(a,c) non superi il taglio successivo a c.
 
 Segue lo pseudo codice dell'algoritmo della soluzione descritta:
-SCRIVERE ALGORITMO IN LATEX E INSERIRLO COME IMMAGINE
+![compute-bounds]
+![fix]
 
+Tramite ognuna delle fasi descritte è possibile ottenere una soluzione al problema: una partizione per ogni dimensione dello spazio dei dati, ottenuta cercando nello spazio di ricerca, calcolato a partire dalla strong fuzzy partition a slope costante, una partizione che minimizzi una data funzione obiettivo.
 
 [seq-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/seq-diagram.jpg
-[seq-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/comp-diagram.jpg
+[comp-diagram]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/comp-diagram.jpg
 [series]: http://mathurl.com/y6uk9okq.png
 [series-constr]: http://mathurl.com/y8erfuub.png
 [min-constr]: http://mathurl.com/y9smuzhb.png
@@ -130,3 +134,5 @@ SCRIVERE ALGORITMO IN LATEX E INSERIRLO COME IMMAGINE
 [slope]: http://mathurl.com/yd3ejuxo.png
 [limit-slope]: http://mathurl.com/yak3gcmk.png
 [fixed-slope]: http://mathurl.com/y7qdzaxt.png
+[compute-bounds]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/compute_bounds_algorithm.jpeg
+[fix]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/fix_algorithm.jpeg
