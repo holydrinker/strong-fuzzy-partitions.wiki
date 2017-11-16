@@ -1,6 +1,6 @@
 In questo capitolo vengono mostrati e discussi i risultati ottenuti implementando la soluzione proposta, partendo dalle configurazioni con cui sono stati impostati gli esperimenti.
 
-Gli esperimenti sono stati impostati su uno spazio bidimensionale, per fare in modo di poter plottare in maniera comprensibile i risultati ottenuti e avere gli strumenti necessari per darne una valutazione qualitativa.
+Gli esperimenti sono stati impostati su uno spazio bidimensionale, per fare in modo di poter plottare in maniera comprensibile i risultati ottenuti e avere gli strumenti necessari per farne una valutazione qualitativa.
 Per uno spazio bidimensionale sono richiesti in input:
 * due liste di tagli
 * due liste di coppie minimo - massimo
@@ -71,9 +71,9 @@ Il plot della serie ottimale ottenuta:
 
 ![minsum-10]
 
-Il risultato di questo esperimento risulta interessante, perchè la serie trovata è la miglior serie che si possa trovare per quello che è il compito della funzione obiettivo. Minimizzare la somma di tutti gli slope significa avere come serie ottima una serie di rettangoli, piuttosto che di trapezi. Nelle 10 iterazioni a disposizione, la serie trovata è esattamente una serie di trapezi.
+Il risultato di questo esperimento risulta interessante, perchè la serie trovata è la miglior serie che si possa trovare per quello che è il compito della funzione obiettivo. Minimizzare la somma di tutti gli slope significa avere come serie ottima una serie di rettangoli, piuttosto che di trapezi. Nelle 10 iterazioni a disposizione, la serie trovata è esattamente una serie di rettangoli.
 
-Purtroppo non è possibile controllare la funzione di minimizzazione importata da pyswarm per evitare la formazione di una serie di rettangoli piuttosto che di trapezi. Quello che si può fare, però, è penalizzare tutte le serie calcolate dalla funzione di minimizzazione che abbiano al loro interno almeno un rettangolo. Questo artificio è stato implementata all'interno della funzione di minimizzazione della somma, e i risultati si sono presentati comunque buoni, ottenendo una serie di trapezi molto simile ad una serie di rettangolo, palesando la corretta riuscita del processo di minimizzazione:
+Purtroppo non è possibile controllare la funzione di minimizzazione importata da pyswarm per evitare la formazione di una serie di rettangoli piuttosto che di trapezi. Quello che si può fare, però, è penalizzare tutte le serie calcolate dalla funzione di minimizzazione che abbiano al loro interno almeno un rettangolo. Questo artificio è stato implementata all'interno della funzione di minimizzazione della somma, e i risultati si sono presentati comunque buoni, ottenendo una serie di trapezi con i lati obliqui quasi perpendicolari alle basi, palesando la corretta riuscita del processo di minimizzazione:
 ```
 Stopping search: maximum iterations reached --> 10
 Best fitnessfunc's output found: -5.43751850809
@@ -83,7 +83,7 @@ Done in 4.95612236659 minutes
 ```
 Il grafico:
 
-[minsum-fixed-10]
+![minsum-fixed-10]
 
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
