@@ -13,7 +13,9 @@ Una SFP trapezoidale generata da un insieme di tagli è una collezione di insiem
 ![sfp]
 
 Un fuzzy set trapezoidale è definito come segue
+
 ![sfpmath]
+
 ed si può definire ben formato se e solo se ![abcd].
 Per ogni SFP devono essere rispettati inoltre i seguenti vincoli:
 * i vertici a e b di ogni insieme fuzzy devono coincidere con i vertici c e d dell'insieme fuzzy precedente
@@ -38,6 +40,9 @@ La costruzione dei fuzzy set avviene secondo le seguenti regole:
 * ![rule3]
 * ![rule4]
 
+Come già anticipato, l'algoritmo descritto si occupa di generare una e una sola SFP in base ai vincoli definiti. In base a ciò è possibile pensare ad un problema di ottimizzazione che, a partire dalla SFP a constant slope,  si occupi di determinare nuove SFP per la discretizzazione, che continuino a rispettare i vincoli iniziali.
+La sezione precedente illustra l'algoritmo utilizzato per l'ottimizzazione.
+
 [p1]: http://mathurl.com/c2gptpr.png
 [p2]: http://mathurl.com/cj3wc6k.png
 [x]: http://mathurl.com/3y5ao38.png
@@ -59,15 +64,12 @@ La costruzione dei fuzzy set avviene secondo le seguenti regole:
 [rule3]: http://mathurl.com/y7m87b4c.png
 [rule4]: http://mathurl.com/ya249zza.png
 
-Come descritto in precedenza, l'algoritmo descritto si occupa di generare una e una sola SFP in base ai vincoli definiti. In base a ciò è possibile pensare ad un problema di ottimizzazione che, a partire dalla SFP a constant slope,  si occupi di determinare nuove SFP per la discretizzazione, che continuino a rispettare i vincoli iniziali.
-La sezione precedente illustra l'algoritmo utilizzato per l'ottimizzazione.
-
 ## Particle Swarm Optimization
 La *Particle Swarm Optimization (PSO)* è una metodo di ottimizzazione per funzioni continue e non lineari che rientra nell'ambito della *Swarm Intelligence (SI)*. La SI è una branca dell'intelligenza artificiale che prende in considerazione lo studio di sistemi organizzati, in cui le azioni intraprese dai singoli componenti dipendono dai comportamenti di tutti gli altri elementi del sistema, dando vita al concetto di intelligenza collettiva. Questi concetti hanno le radici nelle metodologie su cui si basano gli algoritmi genetici e il calcolo evolutivo, in cui l'obiettivo è quello di partire da una insieme di dati (popolazione) e di simularne l'evoluzione nel corso di alcune epoche, con l'obiettivo di migliorare gli elementi della popolazione secondo certe misure prestabilite. Un algoritmo di ottimizzazione fa esattamente la stessa cosa, muovendosi all'interno di uno spazio di ricerca e finchè non si è raggiunta una istanza che rappresenta un minimo globale per una certa funzione di riferimento (funzione di costo).
 
-Il PSO è ispirata al volo degli stormi. Uno stormo svolge in maniera concreta il task che si è appena descritto in maniera astratta. Uno stormo che si muove all'interno di uno spazio di ricerca durante una fase di caccia può essere visto come una istanza multidimensionale dello spazio, che cerca di raggiungere nel modo più efficiente possibile la sua destinazione, ad esempio un campo di mais da cui cibarsi. Gli aspetti che portano un singolo componente di uno stormo a modificare la sua traiettoria di volo si basano fortemente sulla distanza inter-individuale con gli altri uccelli, sulla esperienza di ogni componente del sistema e sulla conoscenza condivisa.
+La PSO è ispirata al volo degli stormi. Uno stormo svolge in maniera concreta il task che si è appena descritto in maniera astratta. Uno stormo che si muove all'interno di uno spazio di ricerca durante una fase di caccia può essere visto come una istanza multidimensionale dello spazio delle istanze, che cerca di raggiungere nel modo più efficiente possibile la sua destinazione, ad esempio un campo di mais da cui cibarsi. Gli aspetti che portano un singolo componente di uno stormo a modificare la sua traiettoria di volo si basano fortemente sulla distanza inter-individuale con gli altri uccelli, sulla esperienza di ogni componente del sistema e sulla conoscenza condivisa.
 
-Mantenendo la terminologia uilizzata finora per far riferimento alla metafora dello stormo, è possibile spiegare in maniera generale la procedura che muove quest'ultimo verso il campo di mais. Ogni uccello si muove attraverso lo spazio, valutando in ogni momento quanto è distante dalla sua destinazione secondo alcuni parametri. In ogni momento della ricerca, ogni uccello ricorda la miglior posizione di spazio visitata, e lo fa sapere a tutti gli altri elementi dello stormo. In questo modo è possibile sfruttare sia la "memoria autobiografica" di ogni uccello sia la "conoscenza condivisa" all'interno dello stormo, in quanto tutti conoscono la miglior posizione trovata da ciascun membro del sistema. Si assuma che gli elementi dello stormo cambino posizione simultaneamente, e si identifichi ogni movimento collettivo con il nome "epoca". Dopo ogni epoca, ogni elemento aggiorna la propria memoria autobiografica e si controlla qual'è la miglior posizione trovata nell'epoca corrente. Se la miglior posizione trovata in questa epoca è migliore di quella trovata nell'epoca precedente, la conoscenza condivisa viene aggiornata. Nell'epoca successiva, ogni elemento dello stormo attingerà sia alla propria memoria autobiografica sia alla conoscenza condivisa per sapere verso dove indirizzare il volo, e ripeterà il procedimento appena spiegato fino al raggiungere la propria destinazione.
+Mantenendo la terminologia uilizzata finora per far riferimento alla metafora dello stormo, è possibile spiegare in maniera generale la procedura che muove quest'ultimo verso il campo di mais. Ogni uccello si muove attraverso lo spazio di ricerca, valutando in ogni momento quanto è distante dalla sua destinazione secondo alcuni parametri. In ogni momento della ricerca, ogni uccello ricorda la miglior posizione all'interno dello spazio da lui visitata, e lo fa sapere a tutti gli altri elementi dello stormo. In questo modo è possibile sfruttare sia la "memoria autobiografica" di ogni uccello sia la "conoscenza condivisa" all'interno dello stormo, in quanto tutti conoscono la miglior posizione trovata da ciascun membro del sistema. Si assuma che gli elementi dello stormo cambino posizione simultaneamente, e si identifichi ogni movimento collettivo con il nome "epoca". Dopo ogni epoca, ogni elemento aggiorna la propria memoria autobiografica e si controlla qual'è la miglior posizione trovata nell'epoca corrente. Se la miglior posizione trovata in questa epoca è migliore di quella trovata nell'epoca precedente, la conoscenza condivisa viene aggiornata. Nell'epoca successiva, ogni elemento dello stormo attingerà sia alla propria memoria autobiografica sia alla conoscenza condivisa per sapere verso dove indirizzare il volo, e ripeterà il procedimento appena spiegato fino al raggiungere la propria destinazione.
 
 Per una prima formalizzazione del problema si considera per semplicità una spazio bidimensionale.
 Sia ![pbest] il vettore in cui viene memorizzato il miglior valore di ricerca trovato da ciascun elemento del sistema. 
@@ -77,6 +79,7 @@ Il sistema tiene conto di una variabile intera ![gbest], che dopo ogni iterazion
 Dopo ogni iterazione, ogni agente si trova in una nuova posizione in coordinate ![presentx] e ![presenty], e modifica la propria velocità su ogni dimensione ![vx] e ![vy] tenendo conto della versione aggiornata di ![pbest] e ![gbest].
 
 Estendendo il problema ad un contesto multidimensionale, il sistema sostituisce i vettori utilizzate finora con delle matrici di dimensioni D x N, dove D è il numero di dimensioni ed N il numero di agenti. A questo punto è possibile enunciare come avviene l'aggiornamento della velocità di spostamento di ogni agente all'interno dello spazio:
+
 ![matrix-formula]
 
 Come in tutti gli algoritmi evolutivi, l'interazione continua finchè un criterio di stop non è raggiunto.
