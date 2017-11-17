@@ -1,4 +1,3 @@
-# Conclusione
 Al termine di questo studio si può affermare che è possibile discretizzare i dati in maniera ottimale tramite l'utilizzo delle SFP e riconducendo il problema iniziale ad un problema di ottimizzazione. Partendo dalla configurazione di una SFP a slope costante è stato possibile calcolare lo spazio di ricerca e definire due funzioni obiettivo in grado di cercare all'interno dello spazio di ricerca una soluzione al problema. L'ottimizzazione ha fornito risultati consoni alle aspettative, generando SFP coerenti con quelle che erano le specifiche delle funzioni obiettivo, e che confermano la caratteristica del non detemininsmo per quanto riguarda la discretizzazione dei dati tramite l'utilizzo delle SFP.
 
 ### Bibliografia
