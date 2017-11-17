@@ -1,5 +1,3 @@
-Welcome to the strong-fuzzy-partitions wiki!
-
-> nella home va inserito un abstract della relazione
-
-> nell'introduzione si introduce l'argomento partendo dal generale (p.e., dal problema di discretizzare in modo ottimale i dati)
+# Abstract
+La discretizzazione dei dati appartenenti ad un dominio continuo è uno dei problemi più sentiti e ricorrenti nel campo del data mining. Le tecniche classiche di discretizzazione note nella letteratura del data mining, come l'_equal-width_ o l'_equal-depth_, sono fortemente soggette a problemi di interpretabilità e a problemi di presenza di outlier nei dati, fornendo molto spesso una discretizzazione dei dati non ottimale. È possibile utilizzare un approccio multi disciplinare, coinvolgendo il campo di ricerca dell'intelligenza computazionale per utilizzare approcci alternativi che risolvano il problema della discretizzazione in modo differente.
+In questo lavoro si affronta lo studio delle _strong fuzzy partition (SFP)_. Dati un insieme di vincoli, è possibile generare molteplici SFP che li rispettino, e che discretizzino i dati in manirea accettabile. L'obiettivo dello studio è quello di riformulare il problema della generazione di una SFP come un problema di ottimizzazione che, a partire da una configurazione iniziale e da alcune funzioni di costo da minimizzare, fornisca una discretizzazione ottimale dei dati tramite un algoritmo di ottimizzazione.
