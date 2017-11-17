@@ -57,13 +57,13 @@ Conoscere in ogni momento dell'esecuzione tutti questi parametri rende possibile
 È preferibile utilizzare questo tipo di rappresentazione compatta nei problemi di ottimizzazione per ridurre al minimo la quantità di informazione ridondante.
 Tutte le funzioni che permettono di ricostruire una serie a partire da questi parametri sono implementate nel modulo di *utility*
 
-### Definizione della funzioni obiettivo
+### Definizione delle funzioni obiettivo
 Una funzione obiettivo è la funzione oggetto del processo di ottimizzazione. L'obiettivo dell'ottimizzazione è quello di trovare un *x* nello spazio di ricerca in grado di rendere il valore di *f(x)* più basso possibile, dove per spazio di ricerca di intende un sottoinsieme del dominio della funzione.
 
 In questo studio sono state definite e utilizzate per le sperimentazioni due funzioni obiettivo, racchiuse nel modulo `objective_function.py`:
 * `minimize_slope_std` a partire da una rappresentazione compatta di un insieme di partizioni ricostruisce la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene calcolata la deviazione standard. La funzione restituisce la media delle deviazioni standard degli slope per ogni dimensione. Cercare di minimizzare questa funzione significa favorire le partizioni a slope costanti fra quelle calcolabili all'interno dello spazio di ricerca.
 
-* `minimize_slope_sum` a partire da una rappresentazione compatta di un insieme di partizioni, ricostruisce la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene fatta la somma. La funzione restituisce la media delle somme degli slope per ogni dimensione, con segno meno davanti. 
+* `minimize_slope_sum` a partire da una rappresentazione compatta di un insieme di partizioni, ricostruisce la partizione originale di ogni dimensione. Per ogni partizione viene estratta la lista degli slope in valore assoluto (che indicano l'inclinazione di ogni lato obliquo di ogni trapezio) e ne viene fatta la somma. La funzione restituisce la media delle somme degli slope per ogni dimensione, con segno meno davanti. Cercare di minimizzare questa funzione significa favorire le partizioni i cui trapezi hanno i lati obliqui il più perpendicolare possibili alla base maggiore e alla base minore.
 
 Il calcolo dello slope di un segmento è un argomento che merita particolare attenzione.
 Lo slope è l'inclinazione di un segmento che collega due punti nello spazio con coordinate *(x1, y1)* e *(x2, y2)*.
@@ -82,6 +82,8 @@ La funzione di calcolo definitiva dello slope è la seguente
 
 ![fixed-slope]
 
+Il valore *m* così facendo potrà essere calcolato su un dominio compreso fra *-inf* e *+inf* estremi inclusi, e avrà come codominio l'intervallo ![arctan-codom]. Una volta calcolata l'inclinazione di ogni lato obliquo, questo verrà inserito nella lista degli slope in valore assoluto, in modo tale che ogni slope sarà compreso nell'intervallo ![abs-arctan-codom]
+
 ### Ottimizzazione
 La fase di ottimizzazione è delegata al modulo `particle_swarm_optimization.py` che espone la sola funzione `run`.
 Tale funzione prende in input un insieme di partizioni (una per ogni dimensione) e la funzione obiettivo da minimizzare. L'obiettivo locale è quello di generare una rappresentazione compatta dei dati (come spiegato in precedenza) e di delineare lo spazio di ricerca, per poter innescare il meccanismo di ottimizzazione tramite l'utilizzo del package Pyswarm.
@@ -91,7 +93,7 @@ Per la procedura vera e propria di ottimizzazione è stato utilizzato l'algoritm
 
 Il package espone una sola funzione, che ha bisogno di tre parametri obbligatori per poter procedere all'ottimizzazione. Molti parametri opzionali sono disponibili,ma l'unico utile ai fini di questo studio è stato il parametro `maxiter`, che determina il numero massimo di epoche entro cui deve avvenire l'ottimizzazione.
 
-Uno dei tre parametri obbligatori è rappresentato dalla funzione da minimizzare. Gli altri due parametri sono i parametri che delimitano lo spazio di ricerca dell'algoritmo, e sono denominati *lower_bounds* (LB) e *upper_bounds* (UB). Se la funzione oggetto accetta in input dati *k-*dimensionali, anche i vettori LB e UB dovranno avere *k* dimensioni. L'algoritmo si occuperà si generare in maniera pseudo casuale un nuovo vettore *k*- dimensionale, tale che ogni *i*-esimo elemento del vettore dovrà essere compreso fra l'*i*-esimo estremo inferiore e l'*i*-esimo estremo superiore. Ogni nuovo vettore generato viene dato in input alla funzione da minimizzare, che verifica se il nuovo vettore è il miglior vettore trovato fino a quel momento. Al termine della iterazione (in base ai criteri di stop illustrati nel capitolo 2) il miglior vettore viene restituito alle funzioni chiamanti, fino a rientrare nel flusso generale.
+Uno dei tre parametri obbligatori è rappresentato dalla funzione da minimizzare. Gli altri due parametri sono i parametri che delimitano lo spazio di ricerca dell'algoritmo, e sono denominati *lower_bounds* (LB) e *upper_bounds* (UB). Se la funzione oggetto accetta in input dati *k*-dimensionali, anche i vettori LB e UB dovranno avere *k* dimensioni. L'algoritmo si occuperà si generare in maniera pseudo casuale un nuovo vettore *k*- dimensionale, tale che ogni *i*-esimo elemento del vettore dovrà essere compreso fra l'*i*-esimo estremo inferiore e l'*i*-esimo estremo superiore. Ogni nuovo vettore generato viene dato in input alla funzione da minimizzare, che verifica se il nuovo vettore è il miglior vettore trovato fino a quel momento. Al termine della iterazione (in base ai criteri di stop illustrati nel capitolo 2) il miglior vettore viene restituito alle funzioni chiamanti, fino a rientrare nel flusso generale.
 
 Esempio di utilizzo di pyswarm:
 ```
@@ -136,3 +138,5 @@ Tramite ognuna delle fasi descritte è possibile ottenere una soluzione al probl
 [fixed-slope]: http://mathurl.com/y7qdzaxt.png
 [compute-bounds]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/compute_bounds_algorithm.jpeg
 [fix]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/fix_algorithm.jpeg
+[arctan-codom]: http://mathurl.com/yar547zx.png
+[abs-arctan-codom]: http://mathurl.com/ya58a2co.png
