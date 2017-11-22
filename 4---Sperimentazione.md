@@ -90,12 +90,71 @@ Seguono la lista dei risultati ottenuti con ogni configurazione:
 #### max_iter = 20
 *Mimizzazione della deviazione standard*
 ```
+Stopping search: maximum iterations reached --> 20
+Best fitnessfunc's output found: 0.000286309401844
+Best fiting data: [  2.02775524   7.02825577  14.02649738  22.02583391   3.35491951 6.35526771   9.35546406]
+optimal series: [[2, 2, 2.0277552407135508, 3.9722447592864492, 7.0282557694781529, 8.9717442305218462, 14.026497381830627, 15.973502618169373, 22.025833911991676, 23.974166088008324, 25, 25], [3, 3, 3.3549195086126162, 4.6450804913873842, 6.3552677062052894, 7.6447322937947106, 9.355464062031956, 10.644535937968044, 15, 15]]
+Done in 9.20381944974 minutes
 ```
-![]
+
+![20-std]
+
 *Minimizzazione della somma*
 ```
+Stopping search: maximum iterations reached --> 20
+Best fitnessfunc's output found: -5.49497224934
+Best fiting data: [  2.99900798   8.          14.99960734  22.99966382   3.99980987 6.99998133   9.99911476]
+optimal series: [[2, 2, 2.9990079828163148, 3.0009920171836852, 8.0, 8.0, 14.999607337043942, 15.000392662956058, 22.999663817755874, 23.000336182244126, 25, 25], [3, 3, 3.9998098749658779, 4.0001901250341216, 6.999981334978794, 7.000018665021206, 9.9991147556256106, 10.000885244374389, 15, 15]]
+Done in 8.4340080142 minutes
 ```
-![]
+
+![20-fixed-sum]
+
+#### max_iter = 30
+*Mimizzazione della deviazione standard*
+```
+Stopping search: maximum iterations reached --> 30
+Best fitnessfunc's output found: 1.07958002773e-05
+Best fiting data: [  2.           7.00006609  14.00007479  22.0001522    4.           7.          10.        ]
+optimal series: [[2, 2, 2.0, 4.0, 7.0000660928536398, 8.9999339071463602, 14.000074794875781, 15.999925205124219, 22.000152198521704, 23.999847801478296, 25, 25], [3, 3, 4.0, 4.0, 7.0, 7.0, 10.0, 10.0, 15, 15]]
+Done in 8.57938894828 minutes
+```
+
+![30-std]
+
+*Minimizzazione della somma*
+```
+Stopping search: maximum iterations reached --> 30
+Best fitnessfunc's output found: -4.91760513205
+Best fiting data: [  2.99995844   7.9999083   14.99994842  23.           4.           5.85258996     9.99992478]
+optimal series: [[2, 2, 2.999958444295058, 3.000041555704942, 7.9999082960262911, 8.0000917039737089, 14.999948418457386, 15.000051581542614, 23.0, 23.0, 25, 25], [3, 3, 4.0, 4.0, 5.8525899620775359, 8.1474100379224641, 9.9999247826396545, 10.000075217360346, 15, 15]]
+Done in 12.6049890161 minutes
+```
+
+![30-fixed-sum]
+
+#### max_iter = 40
+*Mimizzazione della deviazione standard*
+```
+Stopping search: maximum iterations reached --> 40
+Best fitnessfunc's output found: 0.0356954949096
+Best fiting data: [  2.           6.66775238  13.64917102  21.13521303   3.41858119 6.41857675   9.41857039]
+optimal series: [[2, 2, 2.0, 4.0, 6.667752383190118, 9.332247616809882, 13.649171016594641, 16.350828983405357, 21.135213027735407, 24.864786972264593, 25, 25], [3, 3, 3.4185811916776343, 4.5814188083223657, 6.4185767493712618, 7.5814232506287382, 9.4185703910337768, 10.581429608966223, 15, 15]]
+Done in 16.9768114487 minutes
+```
+
+![40-std]
+
+*Minimizzazione della somma*
+```
+Stopping search: maximum iterations reached --> 40
+Best fitnessfunc's output found: -4.84398249192
+Best fiting data: [  2.99998145   8.          14.99996004  21.14634838   3.99999949   6.9999997    9.99991909]
+optimal series: [[2, 2, 2.9999814529860198, 3.0000185470139802, 8.0, 8.0, 14.999960036850659, 15.000039963149341, 21.146348384836006, 24.853651615163994, 25, 25], [3, 3, 3.9999994932319534, 4.0000005067680462, 6.9999997005571837, 7.0000002994428163, 9.9999190879536517, 10.000080912046348, 15, 15]]
+Done in 16.3891426524 minutes
+```
+
+![40-fixed-sum]
 
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
@@ -105,3 +164,7 @@ Seguono la lista dei risultati ottenuti con ogni configurazione:
 [20-fixed-sum]:
 [20-std]:
 [20-fixed-sum]:
+[30-std]:
+[30-fixed-sum]:
+[40-std]:
+[40-fixed-sum]:
