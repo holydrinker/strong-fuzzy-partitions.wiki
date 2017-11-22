@@ -116,8 +116,38 @@ Data una rappresentazione compatta di una partizione, i tagli, il minimo e il ma
 * ogni vertice *a* si trova alla sinistra del taglio corrispondente, e ogni vertice *b* si trova alla destra del taglio di cui è funzione.
 * è vero che ogni vertice *b* si trova alla destra del taglio in base al quale è stato calcolato, ma deve essere vero anche che *b* deve trovare alla sinistra del taglio succesivo. In altre parole, fra ogni vertice *a* ed ogni vertice *b* non può essere presente più di un taglio. Questo è garantito nella fase di costruizione di una partizione a constant slope, e deve continuare ad essere garantito in questa fase.
 
-È facile calcolare l'estremo superiore per ogni vertice *a*: l'unico vincolo che ci interessa soddisfare è che non superi il taglio alla sua destra. Il problema che ci si è trovati a gestire è il seguente. Dato un certo intervallo  apparentemente corretto per un vertice *a*, è possibile che quando ci si trovi a calcolare *b* in funzione di *a* e del taglio *c*, la *b* si trovi non solo alla destra del taglio di cui è funzione *c*, ma anche del taglio successivo a *c* (questo può accadere ad esempio in caso di due tagli molto vicini).
-In altre parole, l'estremo inferiore del vertice *a* più vicino al taglio *c* va calcolato in modo tale che il valore f(a,c) non superi il taglio successivo a c.
+Fatte queste premesse, è facile calcolare l'estremo superiore per ogni vertice *a[i]*: l'unico vincolo che ci interessa soddisfare è che non superi il taglio alla sua destra, quindi l'estremo superiore per *a[i]* è *t[i]*. Intuitivamente, il limite inferiore di *a[i]* è *b[i-1]*. Questa intuizione è corretta, ma è fortemente soggetta alla disposizione dei tagli sul piano. Più nello specifico presenta problemi quando due tagli sono eccessivamente vicini.
+
+Si tenga a mente che ogni vertice *b* di un trapezio è calcolato in funzione del vertice *a* dello stesso trapezio e del taglio corrispondente *t* con la seguente formula:
+
+*b[i] = f(a[i], t[i])* 
+
+dove
+
+*f(a[i], t[i]) = a[i] + 2(t[i] - a[i])*
+
+Si supponga di trovarsi nella seguente situazione:
+* si vuole calcolare un l'i-esimo vertice b in funziona dell'i-esimo un vertice a = 2 e dell'i-esimo taglio t = 4
+* sia cuts la lista dei tagli cuts = [1, 4, 5, 7]
+* si calcola b con la formula precedente, e quindi b = f(2, 4) = 2 + 2 x 2 = 6
+
+Il risultato è che b = 6 calcolata va oltre il taglio t[i+1] = 5, e questo viola le condizioni iniziali, portando alla definizione di trapezi non ben formati.
+
+Il task di questa fase è quello di calcolare il range entro il quale può variare ogni a. Il ragionamento si basa su quanto detto finora ma non può essere esattamente lo stesso: il valore del vertice *a[i]* determina il valore del vertice *b[i]*, che a sua volta determina il valore di *a[i+1]* e così via. Nel calcolo di ogni range, non si conosce il valore esatto che potrà assumere *a[i]* durante il processo di generazione casuale di una partizione.
+
+Siano *lb[i-1]* e *ub[i-1]* il lower bound e l'upper bound di *a[i-1]*.
+Si supponga di voler calcolare *lb[i]* e *ub[i]* per *a[i]*, dove *ub[i]* è già noto essere *t[i]*.
+Non conoscendo il valore di *a[i-1]* contenuto fra *lb[i-1]* e *ub[i-1]*, e quindi non è possibile calcolare *b[i-1]*, che sarebbe potuto essere *lb[i]* per lo stato iniziale *lb[i]*. Per avere la garanzia che che i trapazi siano ben formati, si assume che l'*a[i-1]* selezionato sarà esattamente *lb[i-1]*.
+
+Lo stato di partenza del range calcolato per a[i] è il seguente:
+* *lb[i] = f(lb[i - 1], t[i - 1])*
+* *ub[i] = t[i]*
+
+Lo stato di partenza diventa automaticamente stato finale a condizione che 
+*f(lb[i], t[i]) < t[i+1]*
+Questo è il caso da gestire, ovvero la violazione del vincolo che fra i vertici *a* e *b* ci sia un solo taglio. Se il range calcolato per *a[i]* (che è sempre minore di *t[i]*) genera un *b[i]* maggiore di *t[i+1]*, significa che fra *a[i]* e *b[i]* ci saranno due tagli, *t[i]* e *t[i+1]*.
+L'obiettivo per ottenere lo stato finale è quello di correggere il lower bound di *a[i]* affinchè, anche nel caso pessimo, il valore per *b[i]* risulti essere minore di *t[i+1]*.
+A questo punto la risoluzione del problema è banale: la soluzione adottata si basa sul fatto che *a* ed *f(a,t)* sono inversamente proporzionali, quindi la strategia prevede iterativamente di incrementare il valore di *lb[i]* e di ricalcolare *f(lb[i], t[i])* finchè tale valore non diventi minore di *t[i+1]*.
 
 Segue lo pseudo codice dell'algoritmo della soluzione descritta:
 ![compute-bounds]
