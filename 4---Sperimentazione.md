@@ -158,10 +158,8 @@ Done in 16.3891426524 minutes
 
 #### max_iter = 50
 *Mimizzazione della deviazione standard*
-```
-```
 
-![50-std]
+non terminato
 
 *Minimizzazione della somma*
 ```
@@ -181,11 +179,10 @@ Done in 18.3779511491 minutes
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
 [minsum-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum_iter_10.png
 [1-minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/1minsum-fixed_iter_10.png
-[20-std]:
-[20-fixed-sum]:
-[20-std]:
-[20-fixed-sum]:
-[30-std]:
-[30-fixed-sum]:
-[40-std]:
-[40-fixed-sum]:
+[20-std]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/20-std.png
+[20-fixed-sum]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/20-fixedsum.png
+[30-std]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/30-std.png
+[30-fixed-sum]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/30-fixedsum.png
+[40-std]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/40-std.png
+[40-fixed-sum]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/40-fixedsum.png
+[50-fixed-sum]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/50-fixedsum.png
