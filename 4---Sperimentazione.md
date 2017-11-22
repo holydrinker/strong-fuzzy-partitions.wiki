@@ -4,13 +4,11 @@ Gli esperimenti sono stati impostati su uno spazio bidimensionale, per fare in m
 Per uno spazio bidimensionale sono richiesti in input:
 * due liste di tagli
 * due liste di coppie minimo - massimo
-* un parametro *depth* per fissare l'altezza dei trapezi. L'altezza è necessaria per il calcolo dello slope.
 
 #### Dati di input
 ```
 cuts_list = [[3, 8, 15, 23], [4, 7, 10]]
 minmax_list = [[2, 25], [3, 15]]
-depth = 5
 ```
 
 #### Generazione della partizione a constant slope
@@ -35,9 +33,8 @@ lb: [2, 4, 12, 21.00000000000047, 3, 5, 9]
 ub: [3, 8, 15, 23, 4, 7, 10]
 ```
 
-Nel capitolo precedente era stato introdotto un parametro opzionale messo a disposizione da pyswarm per customizzare il processo di ottimizzazione. Il parametro in questione riguarda il numero massimo di iterazioni che l'algoritmo deve effettuare per cercare la miglior soluzione possibile all'interno dello spazio di ricerca. Il parametro è impostato di default al valore 100. Tuttavia, con tale configurazione il calcolatore su cui sono state effettuate le sperimentazioni non è riuscito a terminare le computazioni, provocando addirittura lo shut-down della macchina, dovuto all'eccesso di memoria utilizzata. È così spiegato il motivo per il quale si è deciso di utilizzare questo parametro.
-
-La configurazione adottata prevede di settare questo parametro al valore 10:
+Nel capitolo precedente era stato introdotto un parametro opzionale messo a disposizione da pyswarm per customizzare il processo di ottimizzazione. Il parametro in questione riguarda il numero massimo di iterazioni che l'algoritmo deve effettuare per cercare la miglior soluzione possibile all'interno dello spazio di ricerca. Il parametro è impostato di default al valore 100. Tuttavia, con tale configurazione il calcolatore su cui sono state effettuate le sperimentazioni non è riuscito a terminare le computazioni, provocando addirittura lo shut-down della macchina, dovuto all'eccesso di memoria utilizzata. 
+Per questo motivo è stato deciso di utilizzare 10 come numero di iterazioni per il confronto fra le due funzioni obiettivo
 ```
 max_iter = 10
 ```
@@ -73,7 +70,7 @@ Il plot della serie ottimale ottenuta:
 
 Il risultato di questo esperimento risulta interessante, perchè la serie trovata è la miglior serie che si possa trovare per quello che è il compito della funzione obiettivo. Minimizzare la somma di tutti gli slope significa avere come serie ottima una serie di rettangoli, piuttosto che di trapezi. Nelle 10 iterazioni a disposizione, la serie trovata è esattamente una serie di rettangoli.
 
-Purtroppo non è possibile controllare la funzione di minimizzazione importata da pyswarm per evitare la formazione di una serie di rettangoli piuttosto che di trapezi. Quello che si può fare, però, è penalizzare tutte le serie calcolate dalla funzione di minimizzazione che abbiano al loro interno almeno un rettangolo. Questo artificio è stato implementata all'interno della funzione di minimizzazione della somma, e i risultati si sono presentati comunque buoni, ottenendo una serie di trapezi con i lati obliqui quasi perpendicolari alle basi, palesando la corretta riuscita del processo di minimizzazione:
+Purtroppo non è possibile controllare la funzione di minimizzazione importata da pyswarm per evitare la formazione di una serie di rettangoli piuttosto che di trapezi. Quello che si può fare, però, è penalizzare tutte le serie calcolate dalla funzione di minimizzazione che abbiano al loro interno almeno un rettangolo. Questo artificio è stato implementata all'interno della funzione di minimizzazione della somma.
 ```
 Stopping search: maximum iterations reached --> 10
 Best fitnessfunc's output found: -5.43751850809
@@ -83,9 +80,16 @@ Done in 4.95612236659 minutes
 ```
 Il grafico:
 
-![minsum-fixed-10]
+![1-minsum-fixed-10]
+
+I risultati sono interessanti: si presenteno comunque buoni, ottenendo una serie di trapezi con i lati obliqui quasi perpendicolari alle basi, ad eccezione di uno. Questo risultato può essere interpretato come la scoperta di un minimo locale piuttosto che di un minimo globale. Aumentando il numero di iterazioni si prevede un miglioramento del risultato, che per questioni computazionale non è possibile effettuare. I risultati sono comunque utili ai fini di questo studio, in quanto è interessante osservare il comportamento della funzione di minimizzazione con gli stessi dati in input ma con funzioni obiettivo diverse.
+
+Segue il plot di un nuovo run effettuato con la stessa configurazione, il cui risultato rappresenta la stessa situazione dell'esperimento precedente, presentando il trapezio "anomalo" però sull'altra dimensione.
+
+![2-minsum-fixed-10]
 
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
 [minsum-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum_iter_10.png
-[minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum-fixed_iter_10.png
+[1-minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/1minsum-fixed_iter_10.png
+[2-minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/2minsum-fixed_iter_10.png
