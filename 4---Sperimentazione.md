@@ -82,14 +82,26 @@ Il grafico:
 
 ![1-minsum-fixed-10]
 
-I risultati sono interessanti: si presenteno comunque buoni, ottenendo una serie di trapezi con i lati obliqui quasi perpendicolari alle basi, ad eccezione di uno. Questo risultato può essere interpretato come la scoperta di un minimo locale piuttosto che di un minimo globale. Aumentando il numero di iterazioni si prevede un miglioramento del risultato, che per questioni computazionale non è possibile effettuare. I risultati sono comunque utili ai fini di questo studio, in quanto è interessante osservare il comportamento della funzione di minimizzazione con gli stessi dati in input ma con funzioni obiettivo diverse.
+I risultati sono interessanti: si presenteno comunque buoni, ottenendo una serie di trapezi con i lati obliqui quasi perpendicolari alle basi, ad eccezione di uno. Questo risultato può essere interpretato come la scoperta di un minimo locale piuttosto che di un minimo globale. Aumentando il numero di iterazioni si prevede un miglioramento del risultato, ---che per questioni computazionale non è possibile effettuare. I risultati sono comunque utili ai fini di questo studio, in quanto è interessante osservare il comportamento della funzione di minimizzazione con gli stessi dati in input ma con funzioni obiettivo diverse.---
 
-Segue il plot di un nuovo run effettuato con la stessa configurazione, il cui risultato rappresenta la stessa situazione dell'esperimento precedente, presentando il trapezio "anomalo" però sull'altra dimensione.
+Dato che con 100 iterazioni si sono riscontrati problemi computazionali e con 10 è stato ottenuto il minimo locale, si è deciso di ripetere le sperimentazioni, cercando di aumentare di 10 i 10 il numero di iterazioni finchè la potenza computazionale della macchina la consente.
+Seguono la lista dei risultati ottenuti con ogni configurazione:
 
-![2-minsum-fixed-10]
+#### max_iter = 20
+*Mimizzazione della deviazione standard*
+```
+```
+![]
+*Minimizzazione della somma*
+```
+```
+![]
 
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
 [minsum-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum_iter_10.png
 [1-minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/1minsum-fixed_iter_10.png
-[2-minsum-fixed-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/2minsum-fixed_iter_10.png
+[20-std]:
+[20-fixed-sum]:
+[20-std]:
+[20-fixed-sum]:
