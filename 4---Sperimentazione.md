@@ -156,6 +156,27 @@ Done in 16.3891426524 minutes
 
 ![40-fixed-sum]
 
+#### max_iter = 50
+*Mimizzazione della deviazione standard*
+```
+```
+
+![50-std]
+
+*Minimizzazione della somma*
+```
+Stopping search: Swarm best objective change less than 1e-08
+Best fitnessfunc's output found: -5.49778447658
+Best fiting data: [  2.99999996   7.99999992  15.          22.99999752   4.           7.      9.99999994]
+optimal series: [[2, 2, 2.9999999579668364, 3.0000000420331636, 7.999999922305296, 8.000000077694704, 15.0, 15.0, 22.999997515888424, 23.000002484111576, 25, 25], [3, 3, 3.9999999983949315, 4.0000000016050681, 7.0, 7.0, 9.999999938243727, 10.000000061756273, 15, 15]]
+Done in 18.3779511491 minutes
+```
+
+![50-fixed-sum]
+
+
+
+
 [constant-slope]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/constant-slope.png
 [minstd-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minstd_iter_10.png
 [minsum-10]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/minsum_iter_10.png
