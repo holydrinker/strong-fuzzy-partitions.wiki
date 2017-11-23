@@ -83,24 +83,68 @@ La sezione precedente illustra l'algoritmo utilizzato per l'ottimizzazione.
 [trap-sfp-r5]: http://mathurl.com/ya249zza.png
 
 ## Particle Swarm Optimization
-La *Particle Swarm Optimization (PSO)* è una metodo di ottimizzazione per funzioni continue e non lineari che rientra nell'ambito della *Swarm Intelligence (SI)*. La SI è una branca dell'intelligenza artificiale che prende in considerazione lo studio di sistemi organizzati, in cui le azioni intraprese dai singoli componenti dipendono dai comportamenti di tutti gli altri elementi del sistema, dando vita al concetto di intelligenza collettiva. Questi concetti hanno le radici nelle metodologie su cui si basano gli algoritmi genetici e il calcolo evolutivo, in cui l'obiettivo è quello di partire da una insieme di dati (popolazione) e di simularne l'evoluzione nel corso di alcune epoche, con l'obiettivo di migliorare gli elementi della popolazione secondo certe misure prestabilite. Un algoritmo di ottimizzazione fa esattamente la stessa cosa, muovendosi all'interno di uno spazio di ricerca e finchè non si è raggiunta una istanza che rappresenta un minimo globale per una certa funzione di riferimento (funzione di costo).
+La *Particle Swarm Optimization (PSO)* è una tecnica di ottimizzazione per funzioni continue e non lineari che rientra nell'ambito della *Swarm Intelligence (SI)*. La SI è una branca dell'intelligenza artificiale che prende in considerazione lo studio di sistemi organizzati, in cui le azioni intraprese dai singoli componenti dipendono dai comportamenti di tutti gli altri elementi del sistema, dando vita al concetto di intelligenza collettiva. Questi concetti hanno le radici nelle metodologie su cui si basano gli algoritmi genetici e il calcolo evolutivo, in cui l'obiettivo è quello di partire da un insieme di dati (popolazione) e di simularne l'evoluzione nel corso di alcune epoche, con l'obiettivo di migliorare gli elementi della popolazione secondo certe misure prestabilite. Un algoritmo di ottimizzazione fa esattamente la stessa cosa, muovendosi all'interno di uno spazio di ricerca e finchè non si è raggiunta una istanza che rappresenta un minimo globale per una certa funzione di riferimento, detta _funzione di costo_ o _funzione obiettivo_.
 
-La PSO è ispirata al volo degli stormi. Uno stormo svolge in maniera concreta il task che si è appena descritto in maniera astratta. Uno stormo che si muove all'interno di uno spazio di ricerca durante una fase di caccia può essere visto come una istanza multidimensionale dello spazio delle istanze, che cerca di raggiungere nel modo più efficiente possibile la sua destinazione, ad esempio un campo di mais da cui cibarsi. Gli aspetti che portano un singolo componente di uno stormo a modificare la sua traiettoria di volo si basano fortemente sulla distanza inter-individuale con gli altri uccelli, sulla esperienza di ogni componente del sistema e sulla conoscenza condivisa.
+La PSO è ispirata al volo degli stormi. Uno stormo svolge in maniera concreta il task che si è appena descritto in maniera astratta. Uno stormo che si muove all'interno di uno spazio di ricerca durante una fase di caccia può essere visto come una istanza multidimensionale dello spazio delle istanze, che cerca di raggiungere nel modo più efficiente possibile la sua destinazione, ad esempio un campo di mais da cui cibarsi. Gli aspetti che portano un singolo componente di uno stormo a modificare la sua traiettoria di volo si basano fortemente sulla distanza inter-individuale con gli altri uccelli, sulla propria esperienza (acquisita durante tutta la fase di volo) e sulla conoscenza condivisa.
 
 Mantenendo la terminologia uilizzata finora per far riferimento alla metafora dello stormo, è possibile spiegare in maniera generale la procedura che muove quest'ultimo verso il campo di mais. Ogni uccello si muove attraverso lo spazio di ricerca, valutando in ogni momento quanto è distante dalla sua destinazione secondo alcuni parametri. In ogni momento della ricerca, ogni uccello ricorda la miglior posizione all'interno dello spazio da lui visitata, e lo fa sapere a tutti gli altri elementi dello stormo. In questo modo è possibile sfruttare sia la "memoria autobiografica" di ogni uccello sia la "conoscenza condivisa" all'interno dello stormo, in quanto tutti conoscono la miglior posizione trovata da ciascun membro del sistema. Si assuma che gli elementi dello stormo cambino posizione simultaneamente, e si identifichi ogni movimento collettivo con il nome "epoca". Dopo ogni epoca, ogni elemento aggiorna la propria memoria autobiografica e si controlla qual'è la miglior posizione trovata nell'epoca corrente. Se la miglior posizione trovata in questa epoca è migliore di quella trovata nell'epoca precedente, la conoscenza condivisa viene aggiornata. Nell'epoca successiva, ogni elemento dello stormo attingerà sia alla propria memoria autobiografica sia alla conoscenza condivisa per sapere verso dove indirizzare il volo, e ripeterà il procedimento appena spiegato fino al raggiungere la propria destinazione.
 
+#### Formalizzazione del problema in un contesto bidimensionale
 Per una prima formalizzazione del problema si considera per semplicità una spazio bidimensionale.
-Sia ![pbest] il vettore in cui viene memorizzato il miglior valore di ricerca trovato da ciascun elemento del sistema. 
-Siano i vettori ![pbestx] e ![pbesty], della stessa lunghezza di ![pbest], i vettori in cui vengono salvate le posizioni relative agli elementi di ![pbest]. Sia *f* una funzione di costo, che prende in input la posizione dell'agente e ne restituisce un valore numerico che indica la distanza dall'obiettivo. L'obiettivo del sistema è quello di minimizzare la funzione di costo, e il miglior valore della funzione trovato per l'i-esimo agente viene memorizzato in ![pbesti], e le coordinate della posizione in cui è stato trovato tale valore sono salvate in ![pbestxi] e ![pbestyi]. 
-Il sistema tiene conto di una variabile intera ![gbest], che dopo ogni iterazione viene aggiornata alla posizione del vettore ![pbest] in cui è presente il miglior valore in base alla funzione *f*.
+* Sia *f* la funzione obiettivo che data una posizione nello spazio di ricerca restituisce un valore numerico per indicare la qualità di tale posizione. Più è basso il valore *v* di *f(x, y)* più *(x, y)* rappresenta una buona soluzione al problema.
+* Ogni agente memorizza sia il miglior valore in base ad f(x, y), sia la posizione (x, y) ad esso associata
+* Sia *n* il numero di agenti all'interno del sistema.
+* Siano *pbest[]*, *pbestx[]* e *pbesty* dei vettore di *n* posizioni, in cui per *i = 1, 2,...n* si ha che *pbest[i]* è il valore *v* associato alla miglior posizione mai visitato dal i-esimo agente all'interno dello spazio di ricerca. La posizione associata al valore *v* è memorizzata in *pbestx[i]* e *pbesty[i]*. In sintesi *f(pbestx[i], pbesty[i]) = pbest[i]*
+* Sia *gbest* un valore intero compreso fra 1 ed n, che indica la posizione all'interno del vettore pbest in cui si trova il miglior valore trovato in un dato momento
+* Siano *presentx[]*, *presenty[]*, *vx[]* e *vy[]*, dei vettori di *n* posizioni. In ogni momento, l'i-esimo agente è dotato di una posizione *(presentx[i], presenty[i])* e di una velocità associata ad ogni dimensione dello spazio. In questo esempio bidimensionale, vx[i] rappresenta la velocità sull'asse x dell'i-esimo agente (se vx[i] > 0 l'agente si sta spostando verso destra, verso sinistra altrimenti) e vy[i] la velocità sull'asse y dell'i-esimo agente (se vy[i] > 0 l'agente si sta spostando verso l'alto, verso il basso altrimenti).
 
-Dopo ogni iterazione, ogni agente si trova in una nuova posizione in coordinate ![presentx] e ![presenty], e modifica la propria velocità su ogni dimensione ![vx] e ![vy] tenendo conto della versione aggiornata di ![pbest] e ![gbest].
+In ogni epoca vanno aggiornati pbest[] e gbest calcolando i nuovi valori dando in input alla funzione obiettivo f la posizione attuale di ogni agente. Dopo questa fase, l'obiettivo è quello di modificare la velocità di ogni agente confrontandone la posizione attuale con pbest[] e gbest. Intuitivamente, se presentx[i] > pbest[i], significa che l'obiettivo valutato in base alla memoria autobiografica dell'i-esimo agente si trova alla sinistra dell'agente, e quindi la sua velocità va aggiornata facendole assumere un valore negativo per cambiare direzione. Stessa cosa si può fare tenendo conto della conoscenza condivisa piuttosto che della memoria autobiografica. La stessa valutazione va fatta anche sull'asse y.
 
-Estendendo il problema ad un contesto multidimensionale, il sistema sostituisce i vettori utilizzate finora con delle matrici di dimensioni D x N, dove D è il numero di dimensioni ed N il numero di agenti. A questo punto è possibile enunciare come avviene l'aggiornamento della velocità di spostamento di ogni agente all'interno dello spazio:
+Si utilizzano un parametro di sistema e una componente stocastica per determinare quantitativamente la variazione di velocità su ogni dimensione.
 
-![matrix-formula]
+Siano:
+* _p-increment_ un parametro di sistema per pesare l'incremento di velocità quando si considera la componente locale (pbest[])
+* _g-increment_ un parametro di sistema per pesare l'incremento di velocità quando si considera la componente globale (gbest)
+* _rand()_ la componente stocastica
 
-Come in tutti gli algoritmi evolutivi, l'interazione continua finchè un criterio di stop non è raggiunto.
+A questo punto è facile aggiornare la velocità di ogni agente in base all'aspetto di cui si è deciso di tenere conto.
+
+Aspetto locale:
+* se _presentx[] > pbestx[]_ allora _vx[] = vx[] - rand() * p-increment_
+* se _presentx[] < pbestx[]_ allora _vx[] = vx[] + rand() * p-increment_
+* se _presenty[] > pbesty[]_ allora _vy[] = vy[] - rand() * p-increment_
+* se _presenty[] < pbesty[]_ allora _vy[] = vy[] + rand() * p-increment_
+
+Aspetto globale
+* sia g = gbest
+* se _presentx[] > pbestx[g]_ allora _vx[] = vx[] - rand() * g-increment_
+* se _presentx[] < pbestx[g]_ allora _vx[] = vx[] + rand() * g-increment_
+* se _presenty[] > pbesty[g]_ allora _vy[] = vy[] - rand() * g-increment_
+* se _presenty[] < pbesty[g]_ allora _vy[] = vy[] + rand() * g-increment_
+
+### Formalizzazione del problema in un contesto multidimensionale
+Estendendo il problema ad un contesto multidimensionale, occorre sostituire ogni vettore con una matrice *D x N*, dove *D* sono le dimensioni dello spazio di ricerca ed *N* è il numero degli agenti. Non occorre più quindi tenere traccia ad esempio del vettore *vx[]* e del vettore *vy[]*, ma esclusivamente della matrice delle velocità *v[][]* (lo stesso accade per i vettori *pbestx[]*, *pbesty[]*, *presentx[]*, *presenty[]*.
+
+Nel paragrafo precedente si è visto come è possibile aggiornare i valori relativi ad una dimensione tenendo conto dell'aspetto locale piuttosto che dell'aspetto globale. L'obiettivo è quello di aggiornare la matrice delle velocità tenendo conto sia dell'aspetto locale sia di quello globale.
+
+La matrice è aggiornata sommando le due componenti, come segue:
+
+_v[][] = v[][] +_
+
+_p-increment * rand() * (pbest[][] - present[][]) +_
+
+_g-increment * rand() * (pbest[][g]) - present[][]_
+
+È possibile notare che le disequazioni enunciate alla fine del paragrafo precedente sono state sostituite con una sottrazione più generale, che cattura tutti i casi delle disequazioni producendone lo stesso effetto. Alcuni esperimenti presenti in letteratura hanno affermato che i risultati migliori si ottengono settando p-increment e di g-increment allo stesso valore. Il valore che porta ai risultati migliori si è visto essere 2.
+La formula finale per l'aggiornamento della matrice risulta quindi essere la seguente: 
+
+_v[][] = v[][] +_
+
+_2 * rand() * (pbest[][] - present[][]) +_
+
+_2 * rand() * (pbest[][g]) - present[][]_
+
+Come in tutti gli algoritmi evolutivi, la procedura iterativa di aggiornamento della matrice continua finchè un criterio di stop non è raggiunto.
 I criteri di stop che dopo ogni iterazioni vengono valutati sono i seguenti:
 * numero massimo di iterazioni raggiunto (stabilito dall'utente)
 * il valore della funzione f all'epoca corrente differisce dal valore di f all'epoca precedente sotto una certa soglia
