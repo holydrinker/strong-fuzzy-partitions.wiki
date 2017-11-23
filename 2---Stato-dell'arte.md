@@ -24,8 +24,20 @@ Dati i valori di minimo e massimo e un insieme di tagli su una dimensione, non e
 La sezione successiva illustra un algoritmo per la generazione di una SFP su una dimensione, a partire da un insieme di tagli, un valore minimo e un valore massimo.
 
 ### Constant Slope
-Il *constant slope* è un algoritmo che consente di generare una SFP trapezoidale a partire da un insieme di tagli, da un valore minimo e da un valore massimo. Tutti gli insiemi fuzzy avranno lo stesso slope (in valore assoluto).
-Dato un insieme di tagli ![cuts], un valore minimo *m* e uno massimo *M* è possibile generare la SFP seguendo il seguente algoritmo:
+Il *constant slope* è un algoritmo che consente di generare una SFP trapezoidale associata ad una dimensione, a partire da un insieme di tagli, da un valore minimo e da un valore massimo. Tutti i trapezi avranno lo stesso slope (in valore assoluto).
+Dato un insieme di tagli ![cuts], un valore minimo *m* e uno massimo *M* è possibile generare una SFP a slope constante 
+
+![trap-sfp]
+
+tale che per ![trap-idx] si ha:
+
+* ![trap-sfp-r1]
+* ![trap-sfp-r2]
+* ![trap-sfp-r3]
+* ![trap-sfp-r4]
+* ![trap-sfp-r5]
+
+La generazione avviene tramite il seguente algoritmo:
 * Calcolare la differenza fra i tagli ![diffcut] assumendo che ![t0] e ![tn1]
 * Calcolare la più piccola differenza ![minD]
 * Calcolare lo slope positivo ![slope]
@@ -62,6 +74,14 @@ La sezione precedente illustra l'algoritmo utilizzato per l'ottimizzazione.
 [rule3]: http://mathurl.com/y7m87b4c.png
 [rule4]: http://mathurl.com/ya249zza.png
 
+[trap-idx]: http://mathurl.com/ybq23rdl.png
+[trap-sfp]: http://mathurl.com/ybws4syv.png
+[trap-sfp-r1]: http://mathurl.com/ycr97bqb.png
+[trap-sfp-r2]: http://mathurl.com/yathh68g.png
+[trap-sfp-r3]: http://mathurl.com/yc658lsn.png
+[trap-sfp-r4]: http://mathurl.com/y8qluwms.png
+[trap-sfp-r5]: http://mathurl.com/ya249zza.png
+
 ## Particle Swarm Optimization
 La *Particle Swarm Optimization (PSO)* è una metodo di ottimizzazione per funzioni continue e non lineari che rientra nell'ambito della *Swarm Intelligence (SI)*. La SI è una branca dell'intelligenza artificiale che prende in considerazione lo studio di sistemi organizzati, in cui le azioni intraprese dai singoli componenti dipendono dai comportamenti di tutti gli altri elementi del sistema, dando vita al concetto di intelligenza collettiva. Questi concetti hanno le radici nelle metodologie su cui si basano gli algoritmi genetici e il calcolo evolutivo, in cui l'obiettivo è quello di partire da una insieme di dati (popolazione) e di simularne l'evoluzione nel corso di alcune epoche, con l'obiettivo di migliorare gli elementi della popolazione secondo certe misure prestabilite. Un algoritmo di ottimizzazione fa esattamente la stessa cosa, muovendosi all'interno di uno spazio di ricerca e finchè non si è raggiunta una istanza che rappresenta un minimo globale per una certa funzione di riferimento (funzione di costo).
 
@@ -97,3 +117,5 @@ I criteri di stop che dopo ogni iterazioni vengono valutati sono i seguenti:
 [vx]: http://mathurl.com/y8ejwnlz.png
 [vy]: http://mathurl.com/ya4spty6.png
 [matrix-formula]: https://github.com/holydrinker/strong-fuzzy-partitions/blob/master/wiki-img/pso_update.jpeg
+
+[trap-sfp]: http://mathurl.com/ybws4syv.png
