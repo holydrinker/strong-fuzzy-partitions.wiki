@@ -3,3 +3,4 @@
 3. [Soluzione proposta](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/3---Soluzione-proposta)
 4. [Sperimentazione](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/4---Sperimentazione)
 5. [Conclusione](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/5---Conclusione)
+6. [Bibliografia](https://github.com/holydrinker/strong-fuzzy-partitions/wiki/Bibliografia)
