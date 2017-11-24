@@ -93,15 +93,15 @@ Per una prima formalizzazione del problema si considera per semplicità una spaz
 * Ogni agente memorizza sia il miglior valore in base ad f(x, y), sia la posizione (x, y) ad esso associata
 * Sia *n* il numero di agenti all'interno del sistema.
 * Siano *pbest[]*, *pbestx[]* e *pbesty* dei vettore di *n* posizioni, in cui per *i = 1, 2,...n* si ha che *pbest[i]* è il valore *v* associato alla miglior posizione mai visitato dal i-esimo agente all'interno dello spazio di ricerca. La posizione associata al valore *v* è memorizzata in *pbestx[i]* e *pbesty[i]*. In sintesi *f(pbestx[i], pbesty[i]) = pbest[i]*
-* Sia *gbest* un valore intero compreso fra 1 ed n, che indica la posizione all'interno del vettore pbest in cui si trova il miglior valore trovato in un dato momento
-* Siano *presentx[]*, *presenty[]*, *vx[]* e *vy[]*, dei vettori di *n* posizioni. In ogni momento, l'i-esimo agente è dotato di una posizione *(presentx[i], presenty[i])* e di una velocità associata ad ogni dimensione dello spazio. In questo esempio bidimensionale, vx[i] rappresenta la velocità sull'asse x dell'i-esimo agente (se vx[i] > 0 l'agente si sta spostando verso destra, verso sinistra altrimenti) e vy[i] la velocità sull'asse y dell'i-esimo agente (se vy[i] > 0 l'agente si sta spostando verso l'alto, verso il basso altrimenti).
+* Sia *gbest* un valore intero compreso fra 1 ed n, che indica la posizione all'interno del vettore pbest in cui si trova il miglior valore trovato in un dato momento dall'intero stormo
+* Siano *presentx[]*, *presenty[]*, *vx[]* e *vy[]*, dei vettori di *n* posizioni. In ogni momento, l'i-esimo agente è dotato di una posizione *(presentx[i], presenty[i])* e di una velocità associata ad ogni dimensione dello spazio. In questo esempio bidimensionale, *vx[i]* rappresenta la velocità sull'asse *x* dell'i-esimo agente (se *vx[i] > 0* l'agente si sta spostando verso destra, verso sinistra altrimenti) e *vy[i]* la velocità sull'asse *y* dell'i-esimo agente (se *vy[i] > 0* l'agente si sta spostando verso l'alto, verso il basso altrimenti).
 
-In ogni epoca vanno aggiornati pbest[] e gbest calcolando i nuovi valori dando in input alla funzione obiettivo f la posizione attuale di ogni agente. Dopo questa fase, l'obiettivo è quello di modificare la velocità di ogni agente confrontandone la posizione attuale con pbest[] e gbest. Intuitivamente, se presentx[i] > pbest[i], significa che l'obiettivo valutato in base alla memoria autobiografica dell'i-esimo agente si trova alla sinistra dell'agente, e quindi la sua velocità va aggiornata facendole assumere un valore negativo per cambiare direzione. Stessa cosa si può fare tenendo conto della conoscenza condivisa piuttosto che della memoria autobiografica. La stessa valutazione va fatta anche sull'asse y.
+In ogni epoca vanno aggiornati *pbest[]* e *gbest* calcolando i nuovi valori dando in input alla funzione obiettivo *f* la posizione attuale di ogni agente. Dopo questa fase, l'obiettivo è quello di modificare la velocità di ogni agente confrontandone la posizione attuale con *pbest[]* e *gbest*. Intuitivamente, se *presentx[i] > pbest[i]*, significa che l'obiettivo valutato in base alla memoria autobiografica dell'i-esimo agente si trova alla sinistra dell'agente, e quindi la sua velocità va aggiornata facendole assumere un valore negativo per cambiare direzione. Stessa cosa si può fare tenendo conto della conoscenza condivisa piuttosto che della memoria autobiografica. La stessa valutazione va fatta anche sull'asse y.
 
 Si utilizzano un parametro di sistema e una componente stocastica per determinare quantitativamente la variazione di velocità su ogni dimensione.
 
 Siano:
-* _p-increment_ un parametro di sistema per pesare l'incremento di velocità quando si considera la componente locale (pbest[])
+* _p-increment_ un parametro di sistema per pesare l'incremento di velocità quando si considera la componente locale (*pbest[]*)
 * _g-increment_ un parametro di sistema per pesare l'incremento di velocità quando si considera la componente globale (gbest)
 * _rand()_ la componente stocastica
 
@@ -133,7 +133,7 @@ _p-increment * rand() * (pbest[][] - present[][]) +_
 
 _g-increment * rand() * (pbest[][g]) - present[][]_
 
-È possibile notare che le disequazioni enunciate alla fine del paragrafo precedente sono state sostituite con una sottrazione più generale, che cattura tutti i casi delle disequazioni producendone lo stesso effetto. Alcuni esperimenti presenti in letteratura hanno affermato che i risultati migliori si ottengono settando p-increment e di g-increment allo stesso valore. Il valore che porta ai risultati migliori si è visto essere 2.
+È possibile notare che le disequazioni enunciate alla fine del paragrafo precedente sono state sostituite con una sottrazione più generale, che cattura tutti i casi catturati dalle disequazioni precedenti producendone lo stesso effetto. Alcuni esperimenti presenti in letteratura [4] hanno affermato che i risultati migliori si ottengono settando p-increment e di g-increment allo stesso valore. Il valore che porta ai risultati migliori si è visto essere 2.
 La formula finale per l'aggiornamento della matrice risulta quindi essere la seguente: 
 
 _v[][] = v[][] +_
@@ -142,7 +142,7 @@ _2 * rand() * (pbest[][] - present[][]) +_
 
 _2 * rand() * (pbest[][g]) - present[][]_
 
-Come in tutti gli algoritmi evolutivi, la procedura iterativa di aggiornamento della matrice continua finchè un criterio di stop non è raggiunto.
+Come in tutti gli algoritmi evolutivi [2], la procedura iterativa di aggiornamento della matrice continua finchè un criterio di stop non è raggiunto.
 I criteri di stop che dopo ogni iterazioni vengono valutati sono i seguenti:
 * numero massimo di iterazioni raggiunto (stabilito dall'utente)
 * il valore della funzione f all'epoca corrente differisce dal valore di f all'epoca precedente sotto una certa soglia
